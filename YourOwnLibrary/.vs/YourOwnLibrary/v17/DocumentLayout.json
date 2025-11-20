@@ -33,8 +33,7 @@
               "ToolTip": "D:\\Kyrsach\\YourOwnLibrary\\AddBookWindow.xaml",
               "RelativeToolTip": "AddBookWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-11-20T11:54:53.97Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-20T11:54:53.97Z"
             },
             {
               "$type": "Document",
@@ -58,8 +57,7 @@
               "RelativeToolTip": "MainWindow.xaml.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-13T09:20:17.937Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-13T09:20:17.937Z"
             }
           ]
         }
