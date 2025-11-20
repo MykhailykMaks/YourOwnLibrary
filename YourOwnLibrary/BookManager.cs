@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -10,20 +11,24 @@ namespace YourOwnLibrary
 {
     public class BookManager
     {
-         private List<Book> books;
+        private ObservableCollection<Book> books;
         private Book currentBook;
 
         public BookManager()
         {
-            books = new List<Book>();
+            books = new ObservableCollection<Book>();
         }
-        public BookManager(List<Book> books)
+        public BookManager(ObservableCollection<Book> books)
         {
             this.books = books;
         }
-        public List<Book> Books()
+        public ObservableCollection<Book> Books
         {
-            return books;
+            get { return books; }
+            set
+            {
+                books = value;
+            }
         }
         public Book CurrentBook
         {
@@ -45,7 +50,7 @@ namespace YourOwnLibrary
             if (File.Exists(filePath))
             {
                 var json = File.ReadAllText(filePath);
-                books = JsonSerializer.Deserialize<List<Book>>(json);
+                books = JsonSerializer.Deserialize<ObservableCollection<Book>>(json);
             }
         }
     }

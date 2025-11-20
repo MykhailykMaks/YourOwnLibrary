@@ -14,13 +14,14 @@ namespace YourOwnLibrary
         private string author;
         private int publicationYear;
         private string genre;
-
-        public Book(string title, string author, int publicationYear, string genre)
+        public bool featured {get; set; }   
+        public Book(string title, string author, int publicationYear, string genre,bool featured)
         {
             this.title = title;
             this.author = author;
             this.publicationYear = publicationYear;
             this.genre = genre;
+            this.featured = featured;
         }
         public Book()
         {
@@ -28,6 +29,7 @@ namespace YourOwnLibrary
             author = "";
             publicationYear = 0;
             genre = "";
+            featured = false;
 
         }
 

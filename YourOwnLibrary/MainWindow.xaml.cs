@@ -16,9 +16,18 @@ namespace YourOwnLibrary
     /// </summary>
     public partial class MainWindow : Window
     {
+        BookManager bookManager = new BookManager();
         public MainWindow()
         {
             InitializeComponent();
+            this.DataContext = bookManager;
+            bookManager.LoadUsersFromFileJson("books.json");
+            if (bookManager.Books.Count == 0)
+            {
+                bookManager.AddBook(new Book("1984", "Джордж Орвелл", 1949, "Антиутопія", true));
+            }
+
+
         }
 
         private void SideMenu_Click(object sender, RoutedEventArgs e)
