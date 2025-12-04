@@ -16,20 +16,11 @@ namespace YourOwnLibrary
     /// </summary>
     public partial class MainWindow : Window
     {
-        BookManager bookManager = new BookManager();
         public MainWindow()
         {
             InitializeComponent();
-            this.DataContext = bookManager;
-            bookManager.LoadUsersFromFileJson("books.json");
-            if (bookManager.Books.Count == 0)
-            {
-                bookManager.AddBook(new Book("1984", "Джордж Орвелл", 1949, "Антиутопія", true));
-            }
-
-
+            this.DataContext = new WorkerApplicationsManager();
         }
-
         private void SideMenu_Click(object sender, RoutedEventArgs e)
         {
             if (SideMenuColumn.Width.Value > 0)
@@ -52,7 +43,6 @@ namespace YourOwnLibrary
 
         private void SearchTextBox_LostFocus(object sender, RoutedEventArgs e)
         {
-            
             if (string.IsNullOrWhiteSpace(SearchTextBox.Text))
             {
                 SearchTextBox.Text = "Пошук...";
