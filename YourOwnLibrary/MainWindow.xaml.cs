@@ -19,8 +19,8 @@ namespace YourOwnLibrary
         public MainWindow()
         {
             InitializeComponent();
+            this.DataContext = new WorkerApplicationsManager();
         }
-
         private void SideMenu_Click(object sender, RoutedEventArgs e)
         {
             if (SideMenuColumn.Width.Value > 0)
@@ -43,7 +43,6 @@ namespace YourOwnLibrary
 
         private void SearchTextBox_LostFocus(object sender, RoutedEventArgs e)
         {
-            
             if (string.IsNullOrWhiteSpace(SearchTextBox.Text))
             {
                 SearchTextBox.Text = "Пошук...";
