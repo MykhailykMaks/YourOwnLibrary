@@ -8,6 +8,7 @@
         Title="AddWindow" Height="650" Width="500"
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
     <Window.Resources>
+        
         <Style TargetType="TextBox">
             <Setter Property="Padding" Value="5"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -44,6 +45,7 @@
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Padding" Value="0,10,0,5"/>
         </Style>
+        <local:RadioConverter x:Key="RadioConverter"/>
     </Window.Resources>
 
     <Grid Background="#F4F2E9" Button.Click="OnAnyControlClick">
@@ -60,7 +62,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Text="New Application" FontWeight="Bold" 
+                <TextBlock Grid.Row="0" Text="Add Book Form" FontWeight="Bold" 
                            Foreground="#5D4037" FontSize="24" 
                            HorizontalAlignment="Center" Margin="0,0,0,15"
                            FontFamily="Palatino Linotype"/>
@@ -68,27 +70,77 @@
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
                     <StackPanel>
 
-                        <Label Content="PIP (Full Name)" Style="{StaticResource LabelHeader}"/>
-                        <TextBox Text="{Binding Pip, UpdateSourceTrigger=PropertyChanged}" 
-                                 PreviewTextInput="Name_PreviewTextInput" Name="UsernameBox" Height="30"/>
+                        <Label Content="Назва" Style="{StaticResource LabelHeader}"/>
+                        <TextBox Text="{Binding currentBook.title, UpdateSourceTrigger=PropertyChanged}" local:DataInsertSettings.InputType="Mixed" Name="TitleBox" Height="30"/>
 
-                        <Label Content="Birth Date" Style="{StaticResource LabelHeader}"/>
-                        <DatePicker SelectedDate="{Binding Birthdate}" Focusable="False" Height="30" VerticalContentAlignment="Center"/>
+                        <Label Content="Автор" Style="{StaticResource LabelHeader}"/>
+                        <TextBox Text="{Binding currentBook.author, UpdateSourceTrigger=PropertyChanged}" local:DataInsertSettings.InputType="Text" Name="AuthorBox" Height="30"/>
+                        <Label Content="Видавництво" Style="{StaticResource LabelHeader}"/>
+                        <TextBox Text="{Binding currentBook.publisher, UpdateSourceTrigger=PropertyChanged}" local:DataInsertSettings.InputType="Mixed" Name="PublisherBox" Height="30"/>
+                        <Label Content="Рік випуску" Style="{StaticResource LabelHeader}"/>
+                        <TextBox Text="{Binding currentBook.publicationYear, UpdateSourceTrigger=PropertyChanged}" local:DataInsertSettings.InputType="Numbers" Name="YearBox" Height="30"/>
+                        
 
-                        <Label Content="Education" Style="{StaticResource LabelHeader}"/>
+                        <Label Content="Жанр" Style="{StaticResource LabelHeader}"/>
                         <StackPanel Orientation="Horizontal" Background="#F9F9F9">
-                            <RadioButton x:Name="RbSchool" GroupName="Edu" Content="Середнє" Margin="0,0,10,0"/>
-                            <RadioButton x:Name="RbBachelor" GroupName="Edu" Content="Бакалавр" Margin="0,0,10,0"/>
-                            <RadioButton x:Name="RbHigh" GroupName="Edu" Content="Магістр"/>
+                            <RadioButton x:Name="GFantasy" GroupName="Gen" Content="Фентезі" IsChecked="{Binding currentBook.genre, Mode=TwoWay ,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource RadioConverter}, ConverterParameter='Фентезі'}" Margin="0,0,10,0"/>
+                            <RadioButton x:Name="GRoman" GroupName="Gen" Content="Роман" IsChecked="{Binding currentBook.genre, Mode=TwoWay ,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource RadioConverter}, ConverterParameter='Роман'}" Margin="0,0,10,0" />
+                            <RadioButton x:Name="GDetective" GroupName="Gen" IsChecked="{Binding currentBook.genre, Mode=TwoWay ,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource RadioConverter}, ConverterParameter='Детектив'}" Content="Детектив"/>
+                            <RadioButton x:Name="GNovel" GroupName="Gen" Content="Новела" IsChecked="{Binding currentBook.genre, Mode=TwoWay ,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource RadioConverter}, ConverterParameter='Новел'}"/>
+                            <RadioButton x:Name="GPovist" GroupName="Gen" Content="Повість" IsChecked="{Binding currentBook.genre, Mode=TwoWay ,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource RadioConverter}, ConverterParameter='Повість'}"/>
                         </StackPanel>
+                        <Label Content="Кількість сторінок" Style="{StaticResource LabelHeader}"/>
+                        <TextBox Text="{Binding currentBook.pagecount, UpdateSourceTrigger=PropertyChanged}" local:DataInsertSettings.InputType="Numbers" Name="PageBox" Height="30"/>
 
-                        <Label Content="Languages" Style="{StaticResource LabelHeader}"/>
-                        <WrapPanel x:Name="LanguagesPanel">
-                            <CheckBox Tag="English" Content="English" Width="100"/>
-                            <CheckBox Tag="German" Content="German" Width="100"/>
-                            <CheckBox Tag="French" Content="French" Width="100"/>
-                            <CheckBox Tag="Chinese" Content="Chinese" Width="100"/>
-                        </WrapPanel>
+                        <Label Content="Обкладинка" Style="{StaticResource LabelHeader}"/>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Width="100" Height="140" 
+            BorderBrush="#D7D3C8" BorderThickness="1" 
+            CornerRadius="5" Background="#FAFAFA" Margin="0,0,15,0">
+                                <Grid>
+                                    <TextBlock Text="Немає фото" 
+                       HorizontalAlignment="Center" VerticalAlignment="Center" 
+                       Foreground="#CCC" TextWrapping="Wrap" TextAlignment="Center"/>
+
+                                    <Image Source="{Binding currentBook.picturepath, TargetNullValue={x:Null}}" 
+                   Stretch="UniformToFill"/>
+                                </Grid>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="Завантажте зображення книги (JPG, PNG).Бажаний розмір - 300 x 420 px" 
+                   Foreground="#888" FontSize="12" Margin="0,0,0,5" TextWrapping="Wrap"/>
+
+                                <Button Content="Обрати фото..." 
+                Height="35" Cursor="Hand" Foreground="White" FontWeight="SemiBold" Command="{Binding SelectImageCommand}">
+                                    <Button.Style>
+                                        <Style TargetType="Button">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="#8D6E63" CornerRadius="5">
+                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Style.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Opacity" Value="0.9"/>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+
+
 
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -96,27 +148,12 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
-                                <Label Content="Computer Skills?" Style="{StaticResource LabelHeader}"/>
-                                <StackPanel>
-                                    <RadioButton x:Name="Yes" GroupName="Comp" Content="Yes"/>
-                                    <RadioButton x:Name="No" GroupName="Comp" Content="No"/>
-                                </StackPanel>
-                            </StackPanel>
+                            
 
-                            <StackPanel Grid.Column="1">
-                                <Label Content="Recommendations?" Style="{StaticResource LabelHeader}"/>
-                                <StackPanel>
-                                    <RadioButton x:Name="Have" GroupName="Rec" Content="Yes"/>
-                                    <RadioButton x:Name="DontHave" GroupName="Rec" Content="No"/>
-                                </StackPanel>
-                            </StackPanel>
+                            
                         </Grid>
 
-                        <Label Content="Years of Experience" Style="{StaticResource LabelHeader}"/>
-                        <TextBox Text="{Binding YearsOfExperience, UpdateSourceTrigger=PropertyChanged}" 
-                                 PreviewTextInput="Number_PreviewTextInput" Name="UsernameBoxx" Height="30" Width="100" HorizontalAlignment="Left" Margin="3,0,0,0"/>
-
+                       
                     </StackPanel>
                 </ScrollViewer>
 

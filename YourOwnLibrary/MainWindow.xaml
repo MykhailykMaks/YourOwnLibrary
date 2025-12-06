@@ -145,8 +145,8 @@
             </Grid>
 
             <ListBox Grid.Row="1" 
-                     ItemsSource="{Binding Applications}" 
-                     SelectedItem="{Binding currentapplication, Mode=TwoWay}"
+                     ItemsSource="{Binding books}" 
+                     SelectedItem="{Binding currentBook, Mode=TwoWay}"
                      Background="#F4F2E9"
                      BorderThickness="0"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled">
@@ -183,8 +183,8 @@
 
                             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="10">
                                 <TextBlock Text="📄" FontSize="40" HorizontalAlignment="Center" Margin="0,0,0,10" Foreground="#5D4037"/>
-                                <TextBlock Text="{Binding Pip}" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap" FontSize="14" Foreground="#333333"/>
-                                <TextBlock Text="{Binding Education}" FontStyle="Italic" TextAlignment="Center" TextWrapping="Wrap" Foreground="Gray" Margin="0,5,0,0"/>
+                                <TextBlock Text="{Binding title}" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap" FontSize="14" Foreground="#333333"/>
+                                <TextBlock Text="{Binding author}" FontStyle="Italic" TextAlignment="Center" TextWrapping="Wrap" Foreground="Gray" Margin="0,5,0,0"/>
                             </StackPanel>
                         </Border>
                     </DataTemplate>
