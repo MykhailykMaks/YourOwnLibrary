@@ -40,3 +40,9 @@ D:\KyrsachV2\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\refint\YourOw
 D:\KyrsachV2\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\YourOwnLibrary.pdb
 D:\KyrsachV2\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\YourOwnLibrary.genruntimeconfig.cache
 D:\KyrsachV2\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\ref\YourOwnLibrary.dll
+D:\KyrsachV2\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\AddWindow.g.cs
+D:\KyrsachV2\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\FullInfo.g.cs
+D:\KyrsachV2\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\AddWindow.baml
+D:\KyrsachV2\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\FullInfo.baml
+D:\KyrsachV2\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\GeneratedInternalTypeHelper.g.cs
+D:\KyrsachV2\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\App.baml

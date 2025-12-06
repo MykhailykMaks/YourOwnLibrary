@@ -23,12 +23,9 @@ namespace YourOwnLibrary
         public AddWindow()
         {
             InitializeComponent();
-            Loaded += AddWindow_Loaded;
+           
         }
-        private void AddWindow_Loaded(object sender, RoutedEventArgs e)
-        {
-            LoadDataToUI();
-        }
+        
         private void Name_PreviewTextInput(object sender, TextCompositionEventArgs e)
         {
             Regex regex = new Regex("[^a-zA-Zа-яА-ЯіІїЇєЄґҐ'\\s]+");
@@ -43,43 +40,6 @@ namespace YourOwnLibrary
         {
             System.Windows.Input.CommandManager.InvalidateRequerySuggested();
         }
-        private void LoadDataToUI()
-        {
-            if (this.DataContext is WorkerApplication worker)
-            {
-                switch (worker.Education)
-                {
-                    case "Середнє": RbSchool.IsChecked = true; break;
-                    case "Бакалавр": RbBachelor.IsChecked = true; break;
-                    case "Магістр": RbHigh.IsChecked = true; break;
-                }
-                if (worker.Languages != null)
-                {
-
-                    foreach (var child in LanguagesPanel.Children)
-                    {
-
-                        if (child is System.Windows.Controls.CheckBox cb && cb.Tag != null)
-                        {
-
-                            string languageName = cb.Tag.ToString();
-
-                            if (worker.Languages.Contains(languageName))
-                            {
-                                cb.IsChecked = true;
-                            }
-                        }
-                    }
-                }
-                if (worker.IsGoodAtUsingComputer)
-                    Yes.IsChecked = true;
-                else
-                    No.IsChecked = true;
-                if (worker.HasRecommendations)
-                    Have.IsChecked = true;
-                else
-                    DontHave.IsChecked = true;
-            }
-        }
+       
     }
 }

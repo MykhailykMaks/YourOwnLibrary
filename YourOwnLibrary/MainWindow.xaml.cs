@@ -11,15 +11,16 @@ using System.Windows.Shapes;
 
 namespace YourOwnLibrary
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
+ 
     public partial class MainWindow : Window
     {
+        string filename = "booktest.json";
+        BookViewModel bookviewModel = new BookViewModel();
         public MainWindow()
         {
             InitializeComponent();
-            this.DataContext = new WorkerApplicationsManager();
+            DataContext = bookviewModel;
+            bookviewModel.LoadBooksFromFileJson(filename);
         }
         private void SideMenu_Click(object sender, RoutedEventArgs e)
         {

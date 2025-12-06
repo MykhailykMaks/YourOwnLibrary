@@ -1,76 +1,119 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
-using System.Reflection;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
-using System.Windows.Media.Converters;
-
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Xml.Linq;
 namespace YourOwnLibrary
 {
-    public class Book
+    public class Book : INotifyPropertyChanged
     {
-        private string title;
-        private string author;
-        private int publicationYear;
-        private string genre;
-        public bool featured {get; set; }   
-        public Book(string title, string author, int publicationYear, string genre,bool featured)
+        private string _title;
+        private string _author;
+        private string _publisher;
+        private int _publicationYear;
+        private string _genre;
+        private int _pagecount;
+        private bool _featured;
+        private string _picturepath;
+        public bool isFantasy { get; set; }
+        public bool isRoman { get; set; }
+        public bool isPovist { get; set; }
+        public bool isNovel { get; set; }
+        public bool isDetective { get; set; }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        [JsonIgnore]
+        public ICommand AddPicture { get; set; }
+        [JsonIgnore]
+        public ICommand SubmitCommand { get; private set; }
+        public Book(string _title, string _author, string _publisher  ,int _publicationYear, string _genre,int _pagecount ,string _picturepath)
         {
-            this.title = title;
-            this.author = author;
-            this.publicationYear = publicationYear;
-            this.genre = genre;
-            this.featured = featured;
+            this._title = _title;
+            this._author = _author;
+            this._publisher = _publisher;
+            this._publicationYear = _publicationYear;
+            this._genre = _genre;
+            this._pagecount = _pagecount;
+            this._picturepath = _picturepath;
         }
         public Book()
         {
-            title = "";
-            author = "";
-            publicationYear = 0;
-            genre = "";
-            featured = false;
+            _title = "";
+            _author = "";
+            _publisher = "";
+            _publicationYear = 0;
+            _genre = "";
+            _pagecount = 0;
+            _picturepath = "";
+            _featured = false;
+            SubmitCommand = new RelayCommand(SaveBook);
 
         }
 
-        public string Title
+        
+
+        public string title
         {
-            get { return title; }
+            get { return _title; }
             set { 
-                if(!string.IsNullOrWhiteSpace(value))
-                    title = value; }
-        }
-
-        public string Author
-        {
-            get { return author; }
-            set { 
-                if(!string.IsNullOrWhiteSpace(value))
-                    author = value; }
-        }
-        public int PublicationYear
-        {
-            get { return publicationYear; }
-            set
-            {
-                if (!int.TryParse(value.ToString(), out int parsed))
-                {
-                    throw new ArgumentException("Project age animal must be an integer");
-                }
-                publicationYear = parsed;
+                
+                    _title = value;
+                OnPropertyChanged(nameof(title));
             }
         }
-        public string Genre
+        protected void OnPropertyChanged(string propertyName)
         {
-            get { return genre; }
-            set { 
-                if(!string.IsNullOrWhiteSpace(value))
-                    genre = value; }
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public override string ToString()
+
+        public string author
         {
-            return $"{Title},{Author},{PublicationYear},{Genre}";
+            get { return _author; }
+            set { _author = value;OnPropertyChanged(nameof(author));}
+        }
+        public string publisher
+        {
+            get { return _publisher; }
+            set { _publisher = value;OnPropertyChanged(nameof(publisher)); }
+        }
+        public int publicationYear
+        {
+            get { return _publicationYear; }
+            set { _publicationYear = value;OnPropertyChanged(nameof(publicationYear)); }
+        }
+        public string genre
+        {
+            get { return _genre; }
+            set { _genre = value;OnPropertyChanged(nameof(genre)); }
+        }
+        public int pagecount
+        {
+            get { return _pagecount; }
+            set { _pagecount = value;OnPropertyChanged(nameof(pagecount)); }
+        }
+        public string picturepath
+        {
+            get { return _picturepath; }
+            set { _picturepath = value;OnPropertyChanged(nameof(picturepath)); }
+        }
+     
+        public bool featured
+        {
+            get { return _featured; }
+            set { _featured = value;OnPropertyChanged(nameof(featured)); }
+        }
+
+        private void SaveBook(object obj)
+        {
+            
         }
 
 
