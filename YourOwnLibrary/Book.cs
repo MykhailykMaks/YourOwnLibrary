@@ -21,18 +21,11 @@ namespace YourOwnLibrary
         private int _pagecount;
         private bool _featured;
         private string _picturepath;
-        public bool isFantasy { get; set; }
-        public bool isRoman { get; set; }
-        public bool isPovist { get; set; }
-        public bool isNovel { get; set; }
-        public bool isDetective { get; set; }
+    
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        [JsonIgnore]
-        public ICommand AddPicture { get; set; }
-        [JsonIgnore]
-        public ICommand SubmitCommand { get; private set; }
+        
         public Book(string _title, string _author, string _publisher  ,int _publicationYear, string _genre,int _pagecount ,string _picturepath)
         {
             this._title = _title;
@@ -53,7 +46,7 @@ namespace YourOwnLibrary
             _pagecount = 0;
             _picturepath = "";
             _featured = false;
-            SubmitCommand = new RelayCommand(SaveBook);
+      
 
         }
 
@@ -111,10 +104,7 @@ namespace YourOwnLibrary
             set { _featured = value;OnPropertyChanged(nameof(featured)); }
         }
 
-        private void SaveBook(object obj)
-        {
-            
-        }
+       
 
 
     }

@@ -26,20 +26,8 @@ namespace YourOwnLibrary
            
         }
         
-        private void Name_PreviewTextInput(object sender, TextCompositionEventArgs e)
-        {
-            Regex regex = new Regex("[^a-zA-Zа-яА-ЯіІїЇєЄґҐ'\\s]+");
-            e.Handled = regex.IsMatch(e.Text);
-        }
-        private void Number_PreviewTextInput(object sender, TextCompositionEventArgs e)
-        {
-            Regex regex = new Regex("[^0-9]+");
-            e.Handled = regex.IsMatch(e.Text);
-        }
-        private void OnAnyControlClick(object sender, RoutedEventArgs e)
-        {
-            System.Windows.Input.CommandManager.InvalidateRequerySuggested();
-        }
+       
+
        
     }
 }

@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-D:\KyrsachV2\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\
+D:\kyrsproject\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\
 YourOwnLibrary
 none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
-D:\KyrsachV2\2Kyrs-Kyrsach\YourOwnLibrary\App.xaml
-3-2110216919
+D:\kyrsproject\2Kyrs-Kyrsach\YourOwnLibrary\App.xaml
+5-1441286699
 
-14780541739
+161136539082
 198338916705
-AddWindow.xaml;FullInfo.xaml;MainWindow.xaml;
+AddWindow.xaml;ChangeBookWindow.xaml;FullInfo.xaml;HistoryWindow.xaml;MainWindow.xaml;
 
-True
+False
 

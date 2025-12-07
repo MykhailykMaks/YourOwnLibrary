@@ -53,21 +53,21 @@
                     <Button Style="{StaticResource MenuButtonStyle}">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="📚" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="Мої книги" FontSize="14" VerticalAlignment="Center"/>
+                            <Button Content="Мої книги" FontSize="14" VerticalAlignment="Center" Command="{Binding ShowAllCommand}"/>
                         </StackPanel>
                     </Button>
 
                     <Button Style="{StaticResource MenuButtonStyle}">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="⭐" FontSize="32" Margin="-2,0,10,0" VerticalAlignment="Center" Foreground="#FBC02D" Height="45" Width="30"/>
-                            <TextBlock Text="Улюблені" FontSize="14" VerticalAlignment="Center" Margin="-5,0,0,0"/>
+                            <Button Content="Улюблені" FontSize="14" VerticalAlignment="Center" Margin="-5,0,0,0" Command="{Binding ShowFeaturedCommand}"/>
                         </StackPanel>
                     </Button>
 
                     <Button Style="{StaticResource MenuButtonStyle}">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="🕒" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="Історія" FontSize="14" VerticalAlignment="Center"/>
+                            <Button Content="Історія" FontSize="14" VerticalAlignment="Center" Command="{Binding ShowHistoryWindowCommand}"/>
                         </StackPanel>
                     </Button>
 
@@ -105,6 +105,7 @@
 
                     <Button Content="🗑️ Видалити" 
                             Command="{Binding DeleteButtonCommand}" 
+                            CommandParameter="{Binding ElementName=BooksListBox, Path=SelectedItems}"
                             Style="{StaticResource MenuButtonStyle}" Foreground="#D32F2F"/>
 
                 </StackPanel>
@@ -143,9 +144,11 @@
                     <ComboBox.Text>Сортування ▼</ComboBox.Text>
                 </ComboBox>
             </Grid>
-
-            <ListBox Grid.Row="1" 
-                     ItemsSource="{Binding books}" 
+            <Grid Grid.Row="1">
+                <ListBox Grid.Row="1" 
+                     x:Name="BooksListBox"
+                     ItemsSource="{Binding BooksView}" 
+                     SelectionMode="Extended"
                      SelectedItem="{Binding currentBook, Mode=TwoWay}"
                      Background="#F4F2E9"
                      BorderThickness="0"
@@ -207,6 +210,27 @@
                     </Style>
                 </ListBox.ItemContainerStyle>
             </ListBox>
+                <TextBlock Text="Список книг порожній.Додайте першу книгу!"
+               Grid.Row="1"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               TextAlignment="Center"
+               FontSize="24"
+               FontWeight="Light"
+               Foreground="#AAA"
+               IsHitTestVisible="False">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding books.Count}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
         </Grid>
     </Grid>
 </Window>
