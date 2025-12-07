@@ -18,12 +18,14 @@ namespace YourOwnLibrary
         public ICommand SelectImageCommand { get; private set; }
         [JsonIgnore]
         public ICommand SubmitCommand { get; private set; }
+       
         public BookEditorViewModel(Book book = null)
         {
             currentBook = book ?? new Book();
 
             SelectImageCommand = new RelayCommand(SelectImage);
             SubmitCommand = new RelayCommand(Submit);
+            
         }
 
         private void SelectImage(object obj)
@@ -69,11 +71,6 @@ namespace YourOwnLibrary
                 System.Windows.MessageBox.Show("Введіть коректний рік видання!");
                 return;
             }
-            if (currentBook.isNovel == true) this.currentBook.genre = "Новела";
-            else if (currentBook.isRoman == true) this.currentBook.genre = "Роман";
-            else if (currentBook.isDetective == true) this.currentBook.genre = "Детектив";
-            else if (currentBook.isPovist == true) this.currentBook.genre = "Повість";
-            else if (currentBook.isFantasy == true) this.currentBook.genre = "Фентезі";
             if (currentBook.pagecount <= 0)
             {
                 System.Windows.MessageBox.Show("Введіть коректну кількість сторінок!");
@@ -96,7 +93,7 @@ namespace YourOwnLibrary
                 w.Close();
             }
         }
-
+       
 
     }
 }

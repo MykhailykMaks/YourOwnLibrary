@@ -48,7 +48,7 @@
         <local:RadioConverter x:Key="RadioConverter"/>
     </Window.Resources>
 
-    <Grid Background="#F4F2E9" Button.Click="OnAnyControlClick">
+    <Grid Background="#F4F2E9">
 
         <Border Background="White" Margin="20" CornerRadius="10" Padding="20">
             <Border.Effect>
