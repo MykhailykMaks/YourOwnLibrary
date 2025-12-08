@@ -77,3 +77,14 @@ D:\kyrsproject\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\ChangeBookW
 D:\kyrsproject\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\ChangeBookWindow.baml
 D:\kyrsproject\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\HistoryWindow.g.cs
 D:\kyrsproject\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\HistoryWindow.baml
+C:\Users\user\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\AddWindow.g.cs
+C:\Users\user\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\ChangeBookWindow.g.cs
+C:\Users\user\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\FullInfo.g.cs
+C:\Users\user\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\HistoryWindow.g.cs
+C:\Users\user\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\GeneratedInternalTypeHelper.g.cs
+C:\Users\user\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\App.baml
+C:\Users\user\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\AddWindow.baml
+C:\Users\user\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\ChangeBookWindow.baml
+C:\Users\user\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\FullInfo.baml
+C:\Users\user\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\HistoryWindow.baml
+C:\Users\user\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\RegistrationWindow.g.cs
