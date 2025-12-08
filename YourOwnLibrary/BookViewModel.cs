@@ -18,11 +18,15 @@ namespace YourOwnLibrary
     public class BookViewModel : INotifyPropertyChanged
     {
         public string filepath = "booktest.json";
-        
+        private HashSet<string> _selectedGenres = new HashSet<string>();
         private ObservableCollection<Book> _books;
         private Book _currentBook;
         public ObservableCollection<Book> HistoryLogs { get; set; }
         public string historyFilePath = "history.json";
+        private bool _isMenuVisible = true;
+       
+        public ObservableCollection<GenreItem> GenreFilters { get; set; }
+
 
         [JsonIgnore]
         public ICommand ShowHistoryWindowCommand { get; private set; }
@@ -40,10 +44,35 @@ namespace YourOwnLibrary
         public ICommand ShowFeaturedCommand { get; private set; }
         [JsonIgnore]
         public ICommand ShowAllCommand { get; private set; }
+        [JsonIgnore]
+        public ICommand FilterCommand { get; private set; }
+        [JsonIgnore]
+        public ICommand ResetFiltersCommand { get; private set; }
+        [JsonIgnore]
+        public ICommand ToggleMenuCommand { get; private set; }
+        private string _searchText;
+        private string _currentFilterMode = "All"; 
+        private string _selectedCategory = null;
+        public string searchText
+        {
+            get { return _searchText; }
+            set
+            {
+                _searchText = value;
+                OnPropertyChanged();
+                BooksView.Refresh();
+            }
+        }
+        public bool isMenuVisible
+        {
+            get => _isMenuVisible;
+            set { _isMenuVisible = value; OnPropertyChanged(); }
+        }
         public BookViewModel()
         {
             books = new ObservableCollection<Book>();
             BooksView = CollectionViewSource.GetDefaultView(books);
+            BooksView.Filter = MainFilter;
             AddButtonCommand = new RelayCommand(AddButton);
             ChangeButtonCommand = new RelayCommand(ChangeButton, CanChangeButton);
             CheckButtonCommand = new RelayCommand(CheckButton, CanCheckButton);
@@ -52,6 +81,20 @@ namespace YourOwnLibrary
             ShowAllCommand = new RelayCommand(ShowAll);
             HistoryLogs = new ObservableCollection<Book>();
             ShowHistoryWindowCommand = new RelayCommand(OpenHistoryWindow);
+            FilterCommand = new RelayCommand(obj => BooksView.Refresh());
+            ResetFiltersCommand = new RelayCommand(ResetFilters);
+            ToggleMenuCommand = new RelayCommand(obj => isMenuVisible = !isMenuVisible);
+            GenreFilters = new ObservableCollection<GenreItem>
+        {
+            new GenreItem("Фентезі"),
+            new GenreItem("Роман"),
+            new GenreItem("Детектив"),
+            new GenreItem("Новела"),
+            new GenreItem("Повість"),
+           
+        };
+            BooksView = CollectionViewSource.GetDefaultView(books);
+            BooksView.Filter = MainFilter;
             LoadHistory();
         }
 
@@ -77,7 +120,7 @@ namespace YourOwnLibrary
                 OnPropertyChanged();
             }
         }
-
+        
         public void SaveBooksToFileJson(string filePath)
         {
             var json = JsonSerializer.Serialize(books);
@@ -202,21 +245,6 @@ namespace YourOwnLibrary
                 }
             }
         }
-        private void ShowFeatured(object obj)
-        {
-            BooksView.Filter = item =>
-            {
-                if (item is Book book)
-                {
-                    return book.featured;
-                }
-                return false;
-            };
-        }
-        private void ShowAll(object obj)
-        {
-            BooksView.Filter = null;
-        }
         public void AddToHistory(Book book)
         {
             var existingBook = HistoryLogs.FirstOrDefault(b => b.title == book.title && b.author == book.author);
@@ -259,6 +287,71 @@ namespace YourOwnLibrary
                     foreach (var item in loaded) HistoryLogs.Add(item);
                 }
             }
+        }
+        private void ApplyCategoryFilter(object parameter)
+        {
+            if (parameter is string genre)
+            {
+                if (genre == "All")
+                {
+                    _selectedGenres.Clear();
+                }
+                else
+                {
+                    
+                    if (_selectedGenres.Contains(genre))
+                    {
+                        _selectedGenres.Remove(genre);
+                    }
+                    else
+                    {
+                        _selectedGenres.Add(genre);
+                    }
+                }
+               
+                BooksView.Refresh();
+            }
+        }
+        private bool MainFilter(object obj)
+        {
+            if (obj is not Book book) return false;
+            bool matchesSearch = true;
+            if (!string.IsNullOrWhiteSpace(searchText) && searchText != "Пошук...")
+            {
+                matchesSearch = book.title.Contains(searchText, StringComparison.OrdinalIgnoreCase);
+            }
+            bool matchesMode = true;
+            if (_currentFilterMode == "Featured")
+            {
+                matchesMode = book.featured;
+            }
+            bool matchesGenre = true;
+            var selectedGenres = GenreFilters.Where(g => g.isSelected).Select(g => g.Name).ToList();
+            if (selectedGenres.Count > 0)
+            {
+                matchesGenre = selectedGenres.Contains(book.genre);
+            }
+            return matchesSearch && matchesMode && matchesGenre;
+        }
+
+        private void ShowAll(object obj)
+        {
+            _currentFilterMode = "All";
+            BooksView.Refresh(); 
+        }
+
+        private void ShowFeatured(object obj)
+        {
+            _currentFilterMode = "Featured";
+            BooksView.Refresh(); 
+        }
+        private void ResetFilters(object obj)
+        {
+            foreach (var genre in GenreFilters)
+            {
+                genre.isSelected = false; 
+            }
+            BooksView.Refresh();
         }
     }
 }

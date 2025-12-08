@@ -8,22 +8,10 @@
     <Compile Update="ChangeBookWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="FacebookAuthWindow.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Update="FullInfo.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="GoogleAuthWindow.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Update="HistoryWindow.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="LoginWindow.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="RegistrationWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>
