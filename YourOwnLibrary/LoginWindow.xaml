@@ -29,7 +29,7 @@
                     </Grid.ColumnDefinitions>
 
                     <PasswordBox x:Name="LoginPasswordInput" 
-                                 PasswordChanged="LoginPasswordInput_PasswordChanged"
+                                 
                                  Visibility="{Binding PasswordVisibility}"
                                  Height="25"/>
 

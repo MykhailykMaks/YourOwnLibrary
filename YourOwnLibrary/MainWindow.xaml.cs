@@ -33,22 +33,6 @@ namespace YourOwnLibrary
                 SideMenuColumn.Width = new GridLength(200);
             }
         }
-        private void SearchTextBox_GotFocus(object sender, RoutedEventArgs e)
-        {
-            if (SearchTextBox.Text == "Пошук...")
-            {
-                SearchTextBox.Text = "";
-                SearchTextBox.Foreground = Brushes.Black;
-            }
-        }
 
-        private void SearchTextBox_LostFocus(object sender, RoutedEventArgs e)
-        {
-            if (string.IsNullOrWhiteSpace(SearchTextBox.Text))
-            {
-                SearchTextBox.Text = "Пошук...";
-                SearchTextBox.Foreground = Brushes.Gray;
-            }
-        }
     }
 }

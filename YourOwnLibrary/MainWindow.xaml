@@ -73,23 +73,27 @@
 
                     <Separator Margin="0,15" Height="10" Background="#5D4037"/>
 
-                    <TextBlock Text="КАТЕГОРІЇ" FontWeight="Bold" Foreground="#5D4037" Margin="0,0,0,10" FontSize="12"/>
+                    <TextBlock Text="ЖАНРИ" FontWeight="Bold" Foreground="#5D4037" Margin="0,0,0,10" FontSize="12"/>
                     <StackPanel Margin="5,0,0,0">
-                        <RadioButton Content="Всі" IsChecked="True" GroupName="Filters" 
-                         Command="{Binding FilterCommand}" CommandParameter="All"
-                         Style="{StaticResource FilterRadioButtonStyle}"/>
 
-                        <RadioButton Content="Бакалавр" GroupName="Filters" 
-                         Command="{Binding FilterCommand}" CommandParameter="Бакалавр"
-                         Style="{StaticResource FilterRadioButtonStyle}"/>
+                        <Button Content="❌ Скинути фільтри" 
+            Command="{Binding ResetFiltersCommand}" 
+            HorizontalAlignment="Left" Margin="0,0,0,10"
+            Background="Transparent" BorderThickness="0" 
+            Foreground="#D32F2F" Cursor="Hand" FontSize="13"/>
 
-                        <RadioButton Content="Середнє" GroupName="Filters" 
-                         Command="{Binding FilterCommand}" CommandParameter="Середнє"
-                         Style="{StaticResource FilterRadioButtonStyle}"/>
-
-                        <RadioButton Content="Магістр" GroupName="Filters" 
-                         Command="{Binding FilterCommand}" CommandParameter="Магістр"
-                         Style="{StaticResource FilterRadioButtonStyle}"/>
+                        <ItemsControl ItemsSource="{Binding GenreFilters}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Content="{Binding Name}" 
+                          IsChecked="{Binding isSelected}"
+                       
+                          
+                          
+                          Command="{Binding DataContext.FilterCommand, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </StackPanel>
 
                     <Separator Margin="0,15" Height="10" Background="#5D4037"/>
@@ -101,6 +105,7 @@
                             Style="{StaticResource MenuButtonStyle}" Background="#E0F2F1"/>
                     <Button Content="✏️ Змінити" 
                             Command="{Binding ChangeButtonCommand}" 
+                            CommandParameter="{Binding ElementName=BooksListBox, Path=SelectedItems}"
                             Style="{StaticResource MenuButtonStyle}"/>
 
                     <Button Content="🗑️ Видалити" 
@@ -129,7 +134,7 @@
                         Background="Transparent" BorderThickness="0" FontSize="20" Cursor="Hand" Foreground="#5D4037"/>
 
                 <TextBox x:Name="SearchTextBox" Grid.Column="1" Margin="0,15" VerticalContentAlignment="Center" 
-                         Padding="10,0" Text="Пошук..." GotFocus ="SearchTextBox_GotFocus" LostFocus="SearchTextBox_LostFocus" 
+                         Padding="10,0" Text="{Binding searchText, UpdateSourceTrigger=PropertyChanged}"   
                          Foreground="Gray" FontSize="14" BorderThickness="1" BorderBrush="#D7D3C8" Background="White">
                     <TextBox.Resources>
                         <Style TargetType="Border">

@@ -27,7 +27,7 @@
             <Button Content="Exit" 
                     Background="#5D4037" 
                     Foreground="White"
-                    Click="CloseButton_Click"
+                   
                     Padding="10,5"
                     Width="100"/>
         </StackPanel>
