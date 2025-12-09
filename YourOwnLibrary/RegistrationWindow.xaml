@@ -12,13 +12,13 @@
                 Background="#F4F2E9" CornerRadius="10" Padding="10">
             <StackPanel>
                 <TextBlock Text="Registration" FontSize="28" FontWeight="Bold" Foreground="#5D4037" Margin="0,0,0,10" HorizontalAlignment="Center" FontFamily="Palatino Linotype"/>
-                <TextBlock Text="{Binding Message}" Foreground="#D32F2F" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,5" TextWrapping="Wrap"/>
+               
 
                 <TextBlock Text="Username:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
-                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource LibraryTextBoxStyle}"/>
+                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource LibraryTextBoxStyle}" local:DataInsertSettings.InputType="MixedNoSpace"/>
 
                 <TextBlock Text="Email:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
-                <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource LibraryTextBoxStyle}"/>
+                <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource LibraryTextBoxStyle}" local:DataInsertSettings.InputType="Email"/>
 
                 <TextBlock Text="Password:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
                 <Grid>
@@ -28,13 +28,15 @@
                     </Grid.ColumnDefinitions>
 
                     <PasswordBox x:Name="PasswordInput" 
-                               
+                               local:PasswordBoxHelper.BindPassword="True"
+             
+                                local:PasswordBoxHelper.BoundPassword="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                  Visibility="{Binding PasswordVisibility}"
                                  Height="25"/>
 
                     <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" 
                              Visibility="{Binding TextBoxVisibility}"
-                             
+                             local:DataInsertSettings.InputType="MixedNoSpace"
                              Height="25"/>
 
                     <Button Grid.Column="1" Command="{Binding TogglePasswordCommand}" Background="Transparent" BorderBrush="Transparent" Margin="2,0,0,0">
@@ -43,25 +45,27 @@
                 </Grid>
 
                 <TextBlock Text="Age:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
-                <TextBox x:Name ="AgeTextBox" 
+                <TextBox x:Name ="AgeTextBox"  local:DataInsertSettings.InputType="Numbers"
                          Text="{Binding Age, UpdateSourceTrigger=PropertyChanged}" 
                          Style="{StaticResource LibraryTextBoxStyle}" 
                         MaxLength="3" />
 
                 <TextBlock Text="Gender:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
-                <ComboBox SelectedItem="{Binding Gender, UpdateSourceTrigger=PropertyChanged}" Foreground="#333333" Padding="5" BorderBrush="#DDDDDD" Background="White">
+                <ComboBox SelectedItem="{Binding Gender, UpdateSourceTrigger=PropertyChanged}" SelectedValuePath="Content" Foreground="#333333" Padding="5" BorderBrush="#DDDDDD" Background="White">
                     <ComboBoxItem Content="Male"/>
                     <ComboBoxItem Content="Female"/>
                 </ComboBox>
 
                 <Button Content="Register" 
                     Command="{Binding RegisterCommand}" 
+                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
                     Style="{StaticResource RoundedButtonStyle}"
                     Margin="0,20,0,5" Background="#00796B" Foreground="LightGray"
                     Padding="5" FontSize="20" FontWeight="SemiBold" Height="40" FontFamily="Palatino Linotype"/>
 
                 <Button Content="Sign in (if you have account)" 
-                    Command="{Binding NavigateToLoginCommand}" 
+                    Command="{Binding NavigateToLoginCommand}"
+        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
                     Style="{StaticResource RoundedButtonStyle}"
                     Margin="0,5,0,0" Background="#8D6E63" Foreground="LightGray"
                     BorderBrush="Transparent" Height="30" FontSize="16" FontWeight="SemiBold" FontFamily="Palatino Linotype"/>

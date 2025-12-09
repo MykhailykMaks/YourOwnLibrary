@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+﻿using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -49,10 +44,20 @@ namespace YourOwnLibrary
         private static void TextBox_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             TextBox textBox = sender as TextBox;
+            string inputType = GetInputType(textBox);
 
-            if (e.Key == Key.Space && textBox.CaretIndex == 0)
+            if (e.Key == Key.Space)
             {
-                e.Handled = true;
+                if (inputType == "MixedNoSpace" || inputType == "Email")
+                {
+                    e.Handled = true;
+                    return;
+                }
+
+                if (textBox.CaretIndex == 0)
+                {
+                    e.Handled = true;
+                }
             }
         }
 
@@ -80,6 +85,14 @@ namespace YourOwnLibrary
                 case "Mixed":
                     e.Handled = new Regex("[^a-zA-Zа-яА-ЯіІїЇєЄґҐ'0-9\\s]+").IsMatch(e.Text);
                     break;
+
+                case "MixedNoSpace":
+                    e.Handled = new Regex("[^a-zA-Zа-яА-ЯіІїЇєЄґҐ'0-9]+").IsMatch(e.Text);
+                    break;
+
+                case "Email":
+                    e.Handled = new Regex("[^a-zA-Zа-яА-ЯіІїЇєЄґҐ'0-9@.]+").IsMatch(e.Text);
+                    break;
             }
         }
 
@@ -97,6 +110,12 @@ namespace YourOwnLibrary
                     return;
                 }
 
+                if ((inputType == "MixedNoSpace" || inputType == "Email") && text.Contains(" "))
+                {
+                    e.CancelCommand();
+                    return;
+                }
+
                 if (inputType == "Numbers" && new Regex("[^0-9]+").IsMatch(text))
                 {
                     e.CancelCommand();
@@ -106,6 +125,14 @@ namespace YourOwnLibrary
                     e.CancelCommand();
                 }
                 else if (inputType == "Mixed" && new Regex("[^a-zA-Zа-яА-ЯіІїЇєЄґҐ'0-9\\s]+").IsMatch(text))
+                {
+                    e.CancelCommand();
+                }
+                else if (inputType == "MixedNoSpace" && new Regex("[^a-zA-Zа-яА-ЯіІїЇєЄґҐ'0-9]+").IsMatch(text))
+                {
+                    e.CancelCommand();
+                }
+                else if (inputType == "Email" && new Regex("[^a-zA-Zа-яА-ЯіІїЇєЄґҐ'0-9@.]+").IsMatch(text))
                 {
                     e.CancelCommand();
                 }

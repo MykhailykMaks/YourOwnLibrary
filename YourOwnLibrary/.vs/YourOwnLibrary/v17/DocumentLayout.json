@@ -3,40 +3,20 @@
   "WorkspaceRootPath": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\registrationwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:registrationwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:loginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\googleauthwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:googleauthwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\facebookauthwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:facebookauthwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\registrationwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:registrationwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\googleauthwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:googleauthwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\facebookauthwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:facebookauthwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\registrationwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:registrationwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\authviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:authviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\bookviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:bookviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -47,24 +27,72 @@
       "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\bookviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:bookviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:loginwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\googleauthwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:googleauthwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\addwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:addwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\addwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:addwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\datainsertsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:datainsertsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\radioconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:radioconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\facebookauthwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:facebookauthwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\usermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:usermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\registrationwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:registrationwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\passwordboxhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:passwordboxhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\genreitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:genreitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\addwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:addwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\bookeditorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:bookeditorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\facebookauthwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:facebookauthwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\googleauthwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:googleauthwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\radioconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:radioconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\changebookwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -79,20 +107,8 @@
       "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:fullinfo.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\bookeditorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:bookeditorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\book.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:book.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\datainsertsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:datainsertsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|d:\\kyrsproject\\2kyrs-kyrsach\\yourownlibrary\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D5F2E813-4F85-40A9-8920-1A4FC47C9A69}|YourOwnLibrary.csproj|solutionrelative:relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -102,7 +118,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -114,7 +130,43 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 15,
+              "Title": "PasswordBoxHelper.cs",
+              "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\PasswordBoxHelper.cs",
+              "RelativeDocumentMoniker": "PasswordBoxHelper.cs",
+              "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\PasswordBoxHelper.cs",
+              "RelativeToolTip": "PasswordBoxHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T13:08:36.151Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "UserManager.cs",
+              "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\UserManager.cs",
+              "RelativeDocumentMoniker": "UserManager.cs",
+              "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\UserManager.cs",
+              "RelativeToolTip": "UserManager.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAFkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T12:41:46.005Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\User.cs",
+              "RelativeDocumentMoniker": "User.cs",
+              "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\User.cs",
+              "RelativeToolTip": "User.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAA/wCYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T12:40:05.181Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "RegistrationWindow.xaml",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\RegistrationWindow.xaml",
               "RelativeDocumentMoniker": "RegistrationWindow.xaml",
@@ -126,7 +178,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "LoginWindow.xaml",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\LoginWindow.xaml",
               "RelativeDocumentMoniker": "LoginWindow.xaml",
@@ -138,7 +190,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 8,
               "Title": "GoogleAuthWindow.xaml",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\GoogleAuthWindow.xaml",
               "RelativeDocumentMoniker": "GoogleAuthWindow.xaml",
@@ -150,45 +202,68 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
+              "Title": "AuthViewModel.cs",
+              "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\AuthViewModel.cs",
+              "RelativeDocumentMoniker": "AuthViewModel.cs",
+              "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\AuthViewModel.cs",
+              "RelativeToolTip": "AuthViewModel.cs",
+              "ViewState": "AgIAAJUAAAAAAAAAAAAmwM4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T23:38:10.918Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "App.xaml",
+              "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\App.xaml",
+              "RelativeDocumentMoniker": "App.xaml",
+              "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\App.xaml",
+              "RelativeToolTip": "App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-12-09T13:41:53.846Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
               "Title": "FacebookAuthWindow.xaml",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\FacebookAuthWindow.xaml",
               "RelativeDocumentMoniker": "FacebookAuthWindow.xaml",
               "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\FacebookAuthWindow.xaml",
               "RelativeToolTip": "FacebookAuthWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-12-08T23:40:00.398Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-08T23:40:00.398Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 13,
               "Title": "RegistrationWindow.xaml.cs",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\RegistrationWindow.xaml.cs",
               "RelativeDocumentMoniker": "RegistrationWindow.xaml.cs",
               "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\RegistrationWindow.xaml.cs",
               "RelativeToolTip": "RegistrationWindow.xaml.cs",
-              "ViewState": "AgIAAE0AAAAAAAAAAAAAAGQAAAADAAAAAAAAAA==",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAwwBoAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-08T23:39:44.262Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-08T23:39:44.262Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "LoginWindow.xaml.cs",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\LoginWindow.xaml.cs",
               "RelativeDocumentMoniker": "LoginWindow.xaml.cs",
               "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\LoginWindow.xaml.cs",
               "RelativeToolTip": "LoginWindow.xaml.cs",
-              "ViewState": "AgIAAC8AAAAAAAAAAAAAAD4AAABKAAAAAAAAAA==",
+              "ViewState": "AgIAABAAAAAAAAAAAADwvxkAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-08T23:39:33.657Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 21,
               "Title": "GoogleAuthWindow.xaml.cs",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\GoogleAuthWindow.xaml.cs",
               "RelativeDocumentMoniker": "GoogleAuthWindow.xaml.cs",
@@ -196,12 +271,11 @@
               "RelativeToolTip": "GoogleAuthWindow.xaml.cs",
               "ViewState": "AgIAAA0AAAAAAAAAAAAAABgAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-08T23:39:20.887Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-08T23:39:20.887Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 11,
               "Title": "FacebookAuthWindow.xaml.cs",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\FacebookAuthWindow.xaml.cs",
               "RelativeDocumentMoniker": "FacebookAuthWindow.xaml.cs",
@@ -209,37 +283,23 @@
               "RelativeToolTip": "FacebookAuthWindow.xaml.cs",
               "ViewState": "AgIAAAwAAAAAAAAAAAAAABgAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-08T23:39:10.803Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-08T23:39:10.803Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "AuthViewModel.cs",
-              "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\AuthViewModel.cs",
-              "RelativeDocumentMoniker": "AuthViewModel.cs",
-              "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\AuthViewModel.cs",
-              "RelativeToolTip": "AuthViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-08T23:38:10.918Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 17,
               "Title": "GenreItem.cs",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\GenreItem.cs",
               "RelativeDocumentMoniker": "GenreItem.cs",
               "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\GenreItem.cs",
               "RelativeToolTip": "GenreItem.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAA2wCMAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAUwCMAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-08T20:49:28.551Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 24,
               "Title": "HistoryWindow.xaml",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\HistoryWindow.xaml",
               "RelativeDocumentMoniker": "HistoryWindow.xaml",
@@ -250,7 +310,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 23,
               "Title": "ChangeBookWindow.xaml",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\ChangeBookWindow.xaml",
               "RelativeDocumentMoniker": "ChangeBookWindow.xaml",
@@ -261,7 +321,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 4,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\MainWindow.xaml",
               "RelativeDocumentMoniker": "MainWindow.xaml",
@@ -273,7 +333,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 22,
               "Title": "RadioConverter.cs",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\RadioConverter.cs",
               "RelativeDocumentMoniker": "RadioConverter.cs",
@@ -285,15 +345,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 10,
               "Title": "DataInsertSettings.cs",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\DataInsertSettings.cs",
               "RelativeDocumentMoniker": "DataInsertSettings.cs",
               "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\DataInsertSettings.cs",
               "RelativeToolTip": "DataInsertSettings.cs",
-              "ViewState": "AgIAAFEAAAAAAAAAAAAowG4AAAARAAAAAAAAAA==",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAiwIgAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-06T17:47:12.504Z"
+              "WhenOpened": "2025-12-06T17:47:12.504Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -309,7 +370,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 16,
               "Title": "RelayCommand.cs",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\RelayCommand.cs",
               "RelativeDocumentMoniker": "RelayCommand.cs",
@@ -321,7 +382,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 25,
               "Title": "FullInfo.xaml",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\FullInfo.xaml",
               "RelativeDocumentMoniker": "FullInfo.xaml",
@@ -332,54 +393,57 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 18,
               "Title": "AddWindow.xaml.cs",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\AddWindow.xaml.cs",
               "RelativeDocumentMoniker": "AddWindow.xaml.cs",
               "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\AddWindow.xaml.cs",
               "RelativeToolTip": "AddWindow.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-04T22:41:57.493Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 9,
               "Title": "AddWindow.xaml",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\AddWindow.xaml",
               "RelativeDocumentMoniker": "AddWindow.xaml",
               "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\AddWindow.xaml",
               "RelativeToolTip": "AddWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-12-04T22:41:03.748Z"
+              "WhenOpened": "2025-12-04T22:41:03.748Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 5,
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "MainWindow.xaml.cs",
               "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\MainWindow.xaml.cs",
               "RelativeToolTip": "MainWindow.xaml.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAcwCMAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAswBsAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-18T18:20:30.829Z"
+              "WhenOpened": "2025-11-18T18:20:30.829Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 3,
               "Title": "BookViewModel.cs",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\BookViewModel.cs",
               "RelativeDocumentMoniker": "BookViewModel.cs",
               "ToolTip": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\BookViewModel.cs",
               "RelativeToolTip": "BookViewModel.cs",
-              "ViewState": "AgIAAEwBAAAAAAAAAAAmwE8BAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAH4BAAAAAAAAAAAUwIoBAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-15T20:28:39.999Z"
+              "WhenOpened": "2025-11-15T20:28:39.999Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 26,
               "Title": "Book.cs",
               "DocumentMoniker": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\Book.cs",
               "RelativeDocumentMoniker": "Book.cs",
