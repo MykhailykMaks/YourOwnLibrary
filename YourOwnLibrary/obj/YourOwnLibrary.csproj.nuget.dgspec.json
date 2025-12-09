@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\YourOwnLibrary.csproj": {}
+    "C:\\Users\\user\\2Kyrs-Kyrsach\\YourOwnLibrary\\YourOwnLibrary.csproj": {}
   },
   "projects": {
-    "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\YourOwnLibrary.csproj": {
+    "C:\\Users\\user\\2Kyrs-Kyrsach\\YourOwnLibrary\\YourOwnLibrary.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\YourOwnLibrary.csproj",
+        "projectUniqueName": "C:\\Users\\user\\2Kyrs-Kyrsach\\YourOwnLibrary\\YourOwnLibrary.csproj",
         "projectName": "YourOwnLibrary",
-        "projectPath": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\YourOwnLibrary.csproj",
-        "packagesPath": "C:\\Users\\Кирило\\.nuget\\packages\\",
-        "outputPath": "D:\\kyrsproject\\2Kyrs-Kyrsach\\YourOwnLibrary\\obj\\",
+        "projectPath": "C:\\Users\\user\\2Kyrs-Kyrsach\\YourOwnLibrary\\YourOwnLibrary.csproj",
+        "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\user\\2Kyrs-Kyrsach\\YourOwnLibrary\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Кирило\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],

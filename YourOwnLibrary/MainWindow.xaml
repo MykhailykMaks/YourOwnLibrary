@@ -5,27 +5,36 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:YourOwnLibrary"
         mc:Ignorable="d"
-        Title="MainWindow" Height="650" Width="1100" WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+        Title="MainWindow" Height="700" Width="1100" WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
     <Window.Resources>
         <Style x:Key="MenuButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="HorizontalContentAlignment" Value="Left"/>
-            <Setter Property="Padding" Value="10,8"/>
-            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#5D4037"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="5">
+                        <Border Background="{TemplateBinding Background}" 
+                        CornerRadius="8" 
+                        Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#EBE8DE"/>
+                    <Setter Property="Background" Value="#D7CCC8"/>
+                    <Setter Property="Foreground" Value="Black"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
@@ -50,24 +59,24 @@
 
                     <TextBlock Text="МЕНЮ" FontWeight="Bold" Foreground="#5D4037" Margin="0,0,0,10" FontSize="12"/>
 
-                    <Button Style="{StaticResource MenuButtonStyle}">
+                    <Button Style="{StaticResource MenuButtonStyle}" Command="{Binding ShowAllCommand}">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="📚" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                            <Button Content="Мої книги" FontSize="14" VerticalAlignment="Center" Command="{Binding ShowAllCommand}"/>
+                            <TextBlock Text="📚" FontSize="20" Width="30" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="Мої книги" FontSize="14" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
-                    <Button Style="{StaticResource MenuButtonStyle}">
+                    <Button Style="{StaticResource MenuButtonStyle}" Command="{Binding ShowFeaturedCommand}">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="⭐" FontSize="32" Margin="-2,0,10,0" VerticalAlignment="Center" Foreground="#FBC02D" Height="45" Width="30"/>
-                            <Button Content="Улюблені" FontSize="14" VerticalAlignment="Center" Margin="-5,0,0,0" Command="{Binding ShowFeaturedCommand}"/>
+                            <TextBlock Text="Улюблені" FontSize="14" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
-                    <Button Style="{StaticResource MenuButtonStyle}">
+                    <Button Style="{StaticResource MenuButtonStyle}" Command="{Binding ShowHistoryWindowCommand}">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="🕒" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                            <Button Content="Історія" FontSize="14" VerticalAlignment="Center" Command="{Binding ShowHistoryWindowCommand}"/>
+                            <TextBlock Text="🕒" FontSize="20" Width="30" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Text="Історія" FontSize="14" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
@@ -114,11 +123,9 @@
                             Style="{StaticResource MenuButtonStyle}" Foreground="#D32F2F"/>
 
                     <Button Content="🚪 Вийти з акаунту" 
-        Command="{Binding LogoutCommand}" 
-        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" 
-        
-        Style="{StaticResource MenuButtonStyle}" Foreground="Black"/>
-
+                            Command="{Binding LogoutCommand}" 
+                            CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" 
+                            Style="{StaticResource MenuButtonStyle}" Foreground="Black" Margin="0,20,0,0"/>
                 </StackPanel>
             </ScrollViewer>
         </Border>
@@ -171,56 +178,73 @@
                     </ItemsPanelTemplate>
                 </ListBox.ItemsPanel>
 
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <Border Margin="5" CornerRadius="8" BorderThickness="1" Background="White">
-                            <Border.Style>
-                                <Style TargetType="Border">
-                                    <Setter Property="BorderBrush" Value="#A5D6A7"/>
-                                    <Style.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="Effect">
-                                                <Setter.Value>
-                                                    <DropShadowEffect BlurRadius="10" ShadowDepth="3" Opacity="0.2"/>
-                                                </Setter.Value>
-                                            </Setter>
-                                            <Setter Property="BorderBrush" Value="#00796B"/>
-                                        </Trigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Border.Style>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="5" CornerRadius="8" BorderThickness="1" Background="White">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="BorderBrush" Value="#A5D6A7"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Effect">
+                                                    <Setter.Value>
+                                                        <DropShadowEffect BlurRadius="10" ShadowDepth="3" Opacity="0.2"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Setter Property="BorderBrush" Value="#00796B"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
 
-                            <Border.InputBindings>
-                                <MouseBinding Gesture="LeftDoubleClick" 
+                                <Border.InputBindings>
+                                    <MouseBinding Gesture="LeftDoubleClick" 
                                               Command="{Binding DataContext.CheckButtonCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
-                            </Border.InputBindings>
+                                </Border.InputBindings>
 
-                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="10">
-                                <TextBlock Text="📄" FontSize="40" HorizontalAlignment="Center" Margin="0,0,0,10" Foreground="#5D4037"/>
-                                <TextBlock Text="{Binding title}" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap" FontSize="14" Foreground="#333333"/>
-                                <TextBlock Text="{Binding author}" FontStyle="Italic" TextAlignment="Center" TextWrapping="Wrap" Foreground="Gray" Margin="0,5,0,0"/>
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="10">
+                                    <TextBlock Text="📄" FontSize="40" HorizontalAlignment="Center" Margin="0,0,0,10" Foreground="#5D4037"/>
+                                    <TextBlock Text="{Binding title}" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap" FontSize="14" Foreground="#333333"/>
+                                    <TextBlock Text="{Binding author}" FontStyle="Italic" TextAlignment="Center" TextWrapping="Wrap" Foreground="Gray" Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="SelectionBorder" 
+                            Background="Transparent" 
+                            BorderBrush="Transparent"
+                            BorderThickness="2"
+                            CornerRadius="10" 
+                            Margin="2">
+                                            <ContentPresenter/>
+                                        </Border>
 
-                <ListBox.ItemContainerStyle>
-                    <Style TargetType="ListBoxItem">
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="ListBoxItem">
-                                    <ContentPresenter/>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                        <Style.Triggers>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter Property="Opacity" Value="0.8"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </ListBox.ItemContainerStyle>
-            </ListBox>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="SelectionBorder" Property="Background" Value="#FFE4C4"/>
+                                                <Setter TargetName="SelectionBorder" Property="BorderBrush" Value="#5D4037"/>
+                                            </Trigger>
+
+                                            <MultiTrigger>
+                                                <MultiTrigger.Conditions>
+                                                    <Condition Property="IsMouseOver" Value="True"/>
+                                                    <Condition Property="IsSelected" Value="False"/>
+                                                </MultiTrigger.Conditions>
+                                                <Setter TargetName="SelectionBorder" Property="Background" Value="#F0F0F0"/>
+                                            </MultiTrigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
                 <TextBlock Text="Список книг порожній.Додайте першу книгу!"
                Grid.Row="1"
                HorizontalAlignment="Center"
