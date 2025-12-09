@@ -14,13 +14,13 @@ namespace YourOwnLibrary
  
     public partial class MainWindow : Window
     {
-        string filename = "booktest.json";
-        BookViewModel bookviewModel = new BookViewModel();
-        public MainWindow()
+        
+      
+        public MainWindow(User currentUser)
         {
             InitializeComponent();
-            DataContext = bookviewModel;
-            bookviewModel.LoadBooksFromFileJson(filename);
+            this.DataContext = new BookViewModel(currentUser.pathtobooks, currentUser.pathtobookhistory);
+
         }
         private void SideMenu_Click(object sender, RoutedEventArgs e)
         {

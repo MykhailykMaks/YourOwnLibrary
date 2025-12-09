@@ -17,12 +17,13 @@ namespace YourOwnLibrary
 {
     public class BookViewModel : INotifyPropertyChanged
     {
-        public string filepath = "booktest.json";
+        public string filepath;
+        public string historyFilePath;
         private HashSet<string> _selectedGenres = new HashSet<string>();
         private ObservableCollection<Book> _books;
         private Book _currentBook;
         public ObservableCollection<Book> HistoryLogs { get; set; }
-        public string historyFilePath = "history.json";
+ 
         private bool _isMenuVisible = true;
        
         public ObservableCollection<GenreItem> GenreFilters { get; set; }
@@ -50,6 +51,8 @@ namespace YourOwnLibrary
         public ICommand ResetFiltersCommand { get; private set; }
         [JsonIgnore]
         public ICommand ToggleMenuCommand { get; private set; }
+        [JsonIgnore]
+        public ICommand LogoutCommand { get; private set; }
         private string _searchText;
         private string _currentFilterMode = "All"; 
         private string _selectedCategory = null;
@@ -68,22 +71,12 @@ namespace YourOwnLibrary
             get => _isMenuVisible;
             set { _isMenuVisible = value; OnPropertyChanged(); }
         }
-        public BookViewModel()
+        public BookViewModel(string userBookPath, string userHistoryPath)
         {
+            this.filepath = userBookPath;
+            this.historyFilePath = userHistoryPath;
             books = new ObservableCollection<Book>();
-            BooksView = CollectionViewSource.GetDefaultView(books);
-            BooksView.Filter = MainFilter;
-            AddButtonCommand = new RelayCommand(AddButton);
-            ChangeButtonCommand = new RelayCommand(ChangeButton, CanChangeButton);
-            CheckButtonCommand = new RelayCommand(CheckButton, CanCheckButton);
-            DeleteButtonCommand = new RelayCommand(DeleteButton, CanDeleteButton);
-            ShowFeaturedCommand = new RelayCommand(ShowFeatured);
-            ShowAllCommand = new RelayCommand(ShowAll);
             HistoryLogs = new ObservableCollection<Book>();
-            ShowHistoryWindowCommand = new RelayCommand(OpenHistoryWindow);
-            FilterCommand = new RelayCommand(obj => BooksView.Refresh());
-            ResetFiltersCommand = new RelayCommand(ResetFilters);
-            ToggleMenuCommand = new RelayCommand(obj => isMenuVisible = !isMenuVisible);
             GenreFilters = new ObservableCollection<GenreItem>
         {
             new GenreItem("Фентезі"),
@@ -91,12 +84,55 @@ namespace YourOwnLibrary
             new GenreItem("Детектив"),
             new GenreItem("Новела"),
             new GenreItem("Повість"),
-           
         };
+            AddButtonCommand = new RelayCommand(AddButton);
+            ChangeButtonCommand = new RelayCommand(ChangeButton, CanChangeButton);
+            CheckButtonCommand = new RelayCommand(CheckButton, CanCheckButton);
+            DeleteButtonCommand = new RelayCommand(DeleteButton, CanDeleteButton);
+
+            ShowFeaturedCommand = new RelayCommand(ShowFeatured);
+            ShowAllCommand = new RelayCommand(ShowAll);
+
+            ShowHistoryWindowCommand = new RelayCommand(OpenHistoryWindow);
+            FilterCommand = new RelayCommand(obj => BooksView.Refresh());
+            ResetFiltersCommand = new RelayCommand(ResetFilters);
+            ToggleMenuCommand = new RelayCommand(obj => isMenuVisible = !isMenuVisible);
             BooksView = CollectionViewSource.GetDefaultView(books);
             BooksView.Filter = MainFilter;
+            LogoutCommand = new RelayCommand(Logout);
+            LoadBooksFromFileJson(filepath);
             LoadHistory();
         }
+        //public BookViewModel()
+        //{
+        //    books = new ObservableCollection<Book>();
+        //    BooksView = CollectionViewSource.GetDefaultView(books);
+        //    BooksView.Filter = MainFilter;
+        //    AddButtonCommand = new RelayCommand(AddButton);
+        //    ChangeButtonCommand = new RelayCommand(ChangeButton, CanChangeButton);
+        //    CheckButtonCommand = new RelayCommand(CheckButton, CanCheckButton);
+        //    DeleteButtonCommand = new RelayCommand(DeleteButton, CanDeleteButton);
+        //    ShowFeaturedCommand = new RelayCommand(ShowFeatured);
+        //    ShowAllCommand = new RelayCommand(ShowAll);
+        //    HistoryLogs = new ObservableCollection<Book>();
+        //    ShowHistoryWindowCommand = new RelayCommand(OpenHistoryWindow);
+        //    FilterCommand = new RelayCommand(obj => BooksView.Refresh());
+        //    ResetFiltersCommand = new RelayCommand(ResetFilters);
+        //    RegisterButtonCommand = new RelayCommand(Register);
+        //    ToggleMenuCommand = new RelayCommand(obj => isMenuVisible = !isMenuVisible);
+        //    GenreFilters = new ObservableCollection<GenreItem>
+        //{
+        //    new GenreItem("Фентезі"),
+        //    new GenreItem("Роман"),
+        //    new GenreItem("Детектив"),
+        //    new GenreItem("Новела"),
+        //    new GenreItem("Повість"),
+           
+        //};
+        //    BooksView = CollectionViewSource.GetDefaultView(books);
+        //    BooksView.Filter = MainFilter;
+        //    LoadHistory();
+        //}
 
       
 
@@ -352,6 +388,15 @@ namespace YourOwnLibrary
                 genre.isSelected = false; 
             }
             BooksView.Refresh();
+        }
+        private void Logout(object parameter)
+        {
+            RegistrationWindow regWindow = new RegistrationWindow();
+            regWindow.Show();
+            if (parameter is Window currentWindow)
+            {
+                currentWindow.Close();
+            }
         }
     }
 }
