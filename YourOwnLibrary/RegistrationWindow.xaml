@@ -11,16 +11,16 @@
         <Border Width="380" HorizontalAlignment="Center" VerticalAlignment="Center"
                 Background="#F4F2E9" CornerRadius="10" Padding="10">
             <StackPanel>
-                <TextBlock Text="Registration" FontSize="28" FontWeight="Bold" Foreground="#5D4037" Margin="0,0,0,10" HorizontalAlignment="Center" FontFamily="Palatino Linotype"/>
+                <TextBlock Text="Реєстрація" FontSize="28" FontWeight="Bold" Foreground="#5D4037" Margin="0,0,0,10" HorizontalAlignment="Center" FontFamily="Palatino Linotype"/>
                
 
-                <TextBlock Text="Username:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
+                <TextBlock Text="Ім'я користувача:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
                 <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource LibraryTextBoxStyle}" local:DataInsertSettings.InputType="MixedNoSpace"/>
 
-                <TextBlock Text="Email:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
+                <TextBlock Text="Електронна почта:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
                 <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource LibraryTextBoxStyle}" local:DataInsertSettings.InputType="Email"/>
 
-                <TextBlock Text="Password:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
+                <TextBlock Text="Пароль:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -44,26 +44,26 @@
                     </Button>
                 </Grid>
 
-                <TextBlock Text="Age:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
+                <TextBlock Text="Вік:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
                 <TextBox x:Name ="AgeTextBox"  local:DataInsertSettings.InputType="Numbers"
                          Text="{Binding Age, UpdateSourceTrigger=PropertyChanged}" 
                          Style="{StaticResource LibraryTextBoxStyle}" 
                         MaxLength="3" />
 
-                <TextBlock Text="Gender:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
+                <TextBlock Text="Стать:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
                 <ComboBox SelectedItem="{Binding Gender, UpdateSourceTrigger=PropertyChanged}" SelectedValuePath="Content" Foreground="#333333" Padding="5" BorderBrush="#DDDDDD" Background="White">
-                    <ComboBoxItem Content="Male"/>
-                    <ComboBoxItem Content="Female"/>
+                    <ComboBoxItem Content="Чоловік"/>
+                    <ComboBoxItem Content="Жінка"/>
                 </ComboBox>
 
-                <Button Content="Register" 
+                <Button Content="Зареєструватися" 
                     Command="{Binding RegisterCommand}" 
                         CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
                     Style="{StaticResource RoundedButtonStyle}"
                     Margin="0,20,0,5" Background="#00796B" Foreground="LightGray"
                     Padding="5" FontSize="20" FontWeight="SemiBold" Height="40" FontFamily="Palatino Linotype"/>
 
-                <Button Content="Sign in (if you have account)" 
+                <Button Content="Увійти в існуючий акаунт" 
                     Command="{Binding NavigateToLoginCommand}"
         CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
                     Style="{StaticResource RoundedButtonStyle}"
@@ -74,7 +74,7 @@
 
                 <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,10,0,0" Background="LightGray">
                     <StackPanel>
-                        <TextBlock Text="Or register by:" HorizontalAlignment="Center" Foreground="#5D4037" FontWeight="SemiBold" Margin="0,0,0,15" FontSize="16" FontFamily="Palatino Linotype"/>
+                        <TextBlock Text="Або зарєструватися за допомогою:" HorizontalAlignment="Center" Foreground="#5D4037" FontWeight="SemiBold" Margin="0,0,0,15" FontSize="16" FontFamily="Palatino Linotype"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>

@@ -48,5 +48,15 @@
     "Gender": "System.Windows.Controls.ComboBoxItem: Male",
     "pathtobooks": "DrDazzer_books.json",
     "pathtobookhistory": "DrDazzer_history.json"
+  },
+  "\u043C\u0430\u043A\u0441\u0438\u043C": {
+    "Username": "\u041C\u0430\u043A\u0441\u0438\u043C",
+    "PasswordHash": "zGwsehs4QHlNKvk/A2LFUuEe46aRTcKFkPsJlSJ\u002BVhw=",
+    "Salt": "jpUdseISIhpUv1ODpo1iw09/5QY/ADqxS44UVgJxirM=",
+    "Email": "m.mykhailyk24@gmail.com",
+    "Age": 19,
+    "Gender": "System.Windows.Controls.ComboBoxItem: \u0427\u043E\u043B\u043E\u0432\u0456\u043A",
+    "pathtobooks": "\u041C\u0430\u043A\u0441\u0438\u043C_books.json",
+    "pathtobookhistory": "\u041C\u0430\u043A\u0441\u0438\u043C_history.json"
   }
 }
