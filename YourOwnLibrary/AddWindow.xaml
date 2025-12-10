@@ -44,7 +44,7 @@
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Padding" Value="0,10,0,5"/>
         </Style>
-        <local:RadioConverter x:Key="RadioConverter"/>
+     
     </Window.Resources>
 
     <Grid Background="#F4F2E9">
@@ -78,31 +78,28 @@
                         <TextBox Text="{Binding currentBook.publisher, UpdateSourceTrigger=PropertyChanged}" local:DataInsertSettings.InputType="Mixed" Name="PublisherBox" Height="30" Width="385"/>
                         <Label Content="Рік випуску" Style="{StaticResource LabelHeader}"/>
                         <TextBox Text="{Binding currentBook.publicationYear, UpdateSourceTrigger=PropertyChanged}" local:DataInsertSettings.InputType="Numbers" Name="YearBox" Height="30" Width="385"/>
-                        
 
-                        <Label Content="Жанр" Style="{StaticResource LabelHeader}"/>
-                        <WrapPanel Orientation="Horizontal" Background="#F9F9F9" Width="390" VerticalAlignment="Top">
-                            <RadioButton GroupName="Gen" Content="Фентезі" Margin="0,3,5,0"
-                            IsChecked="{Binding currentBook.genre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource RadioConverter}, ConverterParameter='Фентезі'}"/>
-                            <RadioButton GroupName="Gen" Content="Фантастика" Margin="0,3,5,0"
-                            IsChecked="{Binding currentBook.genre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource RadioConverter}, ConverterParameter='Фантастика'}"/>
-                            <RadioButton GroupName="Gen" Content="Детектив" Margin="0,3,5,0"
-                            IsChecked="{Binding currentBook.genre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource RadioConverter}, ConverterParameter='Детектив'}"/>
-                            <RadioButton GroupName="Gen" Content="Романтика" Margin="0,3,5,0"
-                            IsChecked="{Binding currentBook.genre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource RadioConverter}, ConverterParameter='Романтика'}"/>
-                            <RadioButton GroupName="Gen" Content="Історичні" Margin="0,3,5,0"
-                            IsChecked="{Binding currentBook.genre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource RadioConverter}, ConverterParameter='Історичні'}"/>
-                            <RadioButton GroupName="Gen" Content="Хоррор" Margin="0,3,5,0"
-                            IsChecked="{Binding currentBook.genre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource RadioConverter}, ConverterParameter='Хоррор'}"/>
-                            <RadioButton GroupName="Gen" Content="Пригоди" Margin="0,3,5,0"
-                            IsChecked="{Binding currentBook.genre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource RadioConverter}, ConverterParameter='Пригоди'}"/>
-                            <RadioButton GroupName="Gen" Content="Наукові" Margin="0,3,5,0"
-                            IsChecked="{Binding currentBook.genre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource RadioConverter}, ConverterParameter='Наукові'}"/>
-                            <RadioButton GroupName="Gen" Content="Для дітей" Margin="0,3,5,0"
-                            IsChecked="{Binding currentBook.genre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource RadioConverter}, ConverterParameter='Для дітей'}"/>
-                            <RadioButton GroupName="Gen" Content="Драма" Margin="0,3,5,0"   
-                            IsChecked="{Binding currentBook.genre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource RadioConverter}, ConverterParameter='Драма'}"/>
-                        </WrapPanel>
+
+                        <Label Content="Жанри" Style="{StaticResource LabelHeader}"/>
+
+                        <ItemsControl ItemsSource="{Binding AvailableGenres}" Width="390" VerticalAlignment="Top">
+
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal" Background="#F9F9F9"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Content="{Binding Name}" 
+                      IsChecked="{Binding isSelected}"
+                      Margin="0,3,10,5"
+                      Background="White"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+
+                        </ItemsControl>
                         <Label Content="Кількість сторінок" Style="{StaticResource LabelHeader}"/>
                         <TextBox Text="{Binding currentBook.pagecount, UpdateSourceTrigger=PropertyChanged}" local:DataInsertSettings.InputType="Numbers" Name="PageBox" Height="30" Width="385"/>
 

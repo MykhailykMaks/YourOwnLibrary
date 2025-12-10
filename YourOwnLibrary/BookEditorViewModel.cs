@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Text;
@@ -14,20 +15,51 @@ namespace YourOwnLibrary
     {
         public event PropertyChangedEventHandler? PropertyChanged;
         public Book currentBook { get; set; }
+        private IEnumerable<Book> _existingBooks;
+        public ObservableCollection<GenreItem> AvailableGenres { get; set; }
         [JsonIgnore]
         public ICommand SelectImageCommand { get; private set; }
         [JsonIgnore]
         public ICommand SubmitCommand { get; private set; }
        
-        public BookEditorViewModel(Book book = null)
+        public BookEditorViewModel(IEnumerable<Book> existingBooks, Book book = null)
         {
             currentBook = book ?? new Book();
+            var allGenres = new List<string>
+            {
+                
+                "Фентезі", "Фантастика", "Детектив", "Романтика",
+            "Історичні", "Хоррор", "Пригоди", "Наукові",
+            "Для дітей", "Драма"
+        };
+            AvailableGenres = new ObservableCollection<GenreItem>();
+            foreach (var genreName in allGenres)
+            {
+                var item = new GenreItem(genreName);
+                if (currentBook.genres != null && currentBook.genres.Contains(genreName))
+                {
+                    item.isSelected = true;
+                }
 
+                AvailableGenres.Add(item);
+            }
+            _existingBooks = existingBooks;
             SelectImageCommand = new RelayCommand(SelectImage);
             SubmitCommand = new RelayCommand(Submit);
             
         }
+        public void SaveGenres()
+        {
+            currentBook.genres.Clear();
 
+            foreach (var item in AvailableGenres)
+            {
+                if (item.isSelected)
+                {
+                    currentBook.genres.Add(item.Name);
+                }
+            }
+        }
         private void SelectImage(object obj)
         {
             var dlg = new Microsoft.Win32.OpenFileDialog();
@@ -52,10 +84,33 @@ namespace YourOwnLibrary
 
         private void Submit(object obj)
         {
+            SaveGenres();
             if (string.IsNullOrWhiteSpace(currentBook.title))
             {
                 System.Windows.MessageBox.Show("Введіть назву!");
                 return;
+            }
+            bool isDuplicate = false;
+            string titleToCheck = currentBook.title.Trim();
+            if (_existingBooks != null)
+            {
+                foreach (var b in _existingBooks)
+                {
+                    if (b != currentBook)
+                    {
+                        if (b.title != null && b.title.Equals(titleToCheck, StringComparison.OrdinalIgnoreCase))
+                        {
+                            isDuplicate = true;
+                            break; 
+                        }
+                    }
+                }
+
+                if (isDuplicate)
+                {
+                    System.Windows.MessageBox.Show("Книга з такою назвою вже існує! Придумайте іншу.", "Дублікат");
+                    return;
+                }
             }
             if (string.IsNullOrWhiteSpace(currentBook.author))
             {
@@ -65,6 +120,7 @@ namespace YourOwnLibrary
             if (string.IsNullOrWhiteSpace(currentBook.publisher))
             {
                 System.Windows.MessageBox.Show("Введіть видавництво!");
+                return;
             }
             if (currentBook.publicationYear <= 0 || currentBook.publicationYear > DateTime.Now.Year)
             {
@@ -76,7 +132,7 @@ namespace YourOwnLibrary
                 System.Windows.MessageBox.Show("Введіть коректну кількість сторінок!");
                 return;
             }
-            if (string.IsNullOrEmpty(currentBook.genre))
+            if (currentBook.genres == null || currentBook.genres.Count == 0)
             {
                 System.Windows.MessageBox.Show("Будь ласка, оберіть жанр!");
                 return;

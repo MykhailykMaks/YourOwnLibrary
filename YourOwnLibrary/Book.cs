@@ -17,22 +17,22 @@ namespace YourOwnLibrary
         private string _author;
         private string _publisher;
         private int _publicationYear;
-        private string _genre;
+        public HashSet<string> _genres;
         private int _pagecount;
         private bool _featured;
         private string _picturepath;
-    
 
+    
         public event PropertyChangedEventHandler? PropertyChanged;
 
         
-        public Book(string _title, string _author, string _publisher  ,int _publicationYear, string _genre,int _pagecount ,string _picturepath)
+        public Book(string _title, string _author, string _publisher  ,int _publicationYear, HashSet<string> _genres, int _pagecount ,string _picturepath)
         {
             this._title = _title;
             this._author = _author;
             this._publisher = _publisher;
             this._publicationYear = _publicationYear;
-            this._genre = _genre;
+            this._genres = _genres;
             this._pagecount = _pagecount;
             this._picturepath = _picturepath;
         }
@@ -42,7 +42,7 @@ namespace YourOwnLibrary
             _author = "";
             _publisher = "";
             _publicationYear = 0;
-            _genre = "";
+            _genres = new HashSet<string>();
             _pagecount = 0;
             _picturepath = "";
             _featured = false;
@@ -82,10 +82,10 @@ namespace YourOwnLibrary
             get { return _publicationYear; }
             set { _publicationYear = value;OnPropertyChanged(nameof(publicationYear)); }
         }
-        public string genre
+        public HashSet<string> genres
         {
-            get { return _genre; }
-            set { _genre = value;OnPropertyChanged(nameof(genre)); }
+            get { return _genres; }
+            set { _genres = value;OnPropertyChanged(nameof(genres)); }
         }
         public int pagecount
         {
