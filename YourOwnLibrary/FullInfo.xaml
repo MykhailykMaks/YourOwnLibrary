@@ -83,7 +83,7 @@
                         </Border>
 
                         <TextBlock Text="Жанр" Style="{StaticResource LabelHeader}"/>
-                        <ItemsControl ItemsSource="{Binding genre}">
+                        <ItemsControl ItemsSource="{Binding genres}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
                                     <WrapPanel Orientation="Horizontal"/>
