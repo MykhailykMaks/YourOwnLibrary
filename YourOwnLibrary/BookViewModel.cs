@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 using System.Windows.Data;
@@ -13,28 +10,38 @@ namespace YourOwnLibrary
     public class BookViewModel : INotifyPropertyChanged
     {
         public string filepath;
-        public string historyFilePath;
 
         private readonly JsonFileService<ObservableCollection<Book>> _fileService;
         private readonly IDialogService _dialogService;
+        private readonly UserService _userService; 
         private readonly HistoryViewModel _historyVM;
-
         public BookFilterViewModel FilterVM { get; set; }
 
         private ObservableCollection<Book> _books;
         private Book _currentBook;
-
-
         private bool _isMenuVisible = true;
-
+        public string CurrentUserNameDisplay
+        {
+            get
+            {
+                if (_userService.IsLoggedIn && _userService.CurrentUser != null)
+                {
+                    return _userService.CurrentUser.Username; 
+                }
+                return "ГОСТЬОВИЙ АКАУНТ";
+            }
+        }
         [JsonIgnore] public ICommand AddButtonCommand { get; private set; }
         [JsonIgnore] public ICommand CheckButtonCommand { get; private set; }
         [JsonIgnore] public ICommand DeleteButtonCommand { get; private set; }
         [JsonIgnore] public ICommand ChangeButtonCommand { get; private set; }
         [JsonIgnore] public ICommand ShowHistoryWindowCommand { get; private set; }
         [JsonIgnore] public ICommand ToggleMenuCommand { get; private set; }
-        [JsonIgnore] public ICommand LogoutCommand { get; private set; }
 
+        // Нова команда замість Logout
+        [JsonIgnore] public ICommand OpenAccountCommand { get; private set; }
+
+        // Команди фільтрації (проксі до FilterVM)
         [JsonIgnore] public ICommand ShowFeaturedCommand { get; private set; }
         [JsonIgnore] public ICommand ShowAllCommand { get; private set; }
         [JsonIgnore] public ICommand FilterCommand { get; private set; }
@@ -42,46 +49,11 @@ namespace YourOwnLibrary
 
         public ICollectionView BooksView { get; private set; }
 
-       
-
-      
-
         public bool isMenuVisible
         {
             get => _isMenuVisible;
             set { _isMenuVisible = value; OnPropertyChanged(); }
         }
-
-        public BookViewModel(string userBookPath, string userHistoryPath)
-        {
-            this.filepath = userBookPath;
-            this.historyFilePath = userHistoryPath;
-            _historyVM = new HistoryViewModel(userHistoryPath);
-            _fileService = new JsonFileService<ObservableCollection<Book>>();
-            _dialogService = new WpfDialogService();
-            FilterVM = new BookFilterViewModel();
-                
-            books = _fileService.Load(filepath);
-
-            BooksView = CollectionViewSource.GetDefaultView(books);
-            BooksView.Filter = FilterVM.Filter;
-            FilterVM.OnFilterChanged += () => BooksView.Refresh();
-
-            AddButtonCommand = new RelayCommand(AddButton);
-            ChangeButtonCommand = new RelayCommand(ChangeButton, CanChangeButton);
-            CheckButtonCommand = new RelayCommand(CheckButton, CanCheckButton);
-            DeleteButtonCommand = new RelayCommand(DeleteButton, CanDeleteButton);
-            ShowHistoryWindowCommand = new RelayCommand(obj => _dialogService.ShowHistory(_historyVM));
-            ToggleMenuCommand = new RelayCommand(obj => isMenuVisible = !isMenuVisible);
-            LogoutCommand = new RelayCommand(Logout);
-
-            ShowFeaturedCommand = FilterVM.ShowFeaturedCommand;
-            ShowAllCommand = FilterVM.ShowAllCommand;
-            ResetFiltersCommand = FilterVM.ResetFiltersCommand;
-            FilterCommand = FilterVM.RefreshCommand;
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
 
         public ObservableCollection<Book> books
         {
@@ -94,34 +66,63 @@ namespace YourOwnLibrary
             get { return _currentBook; }
             set { _currentBook = value; OnPropertyChanged(); }
         }
+        public BookViewModel(string userBookPath, string userHistoryPath, UserService userService)
+        {
+            this.filepath = userBookPath;
+            _userService = userService;
+            _fileService = new JsonFileService<ObservableCollection<Book>>();
+            _dialogService = new WpfDialogService();
+            FilterVM = new BookFilterViewModel();
+            _historyVM = new HistoryViewModel(userHistoryPath);
+            _userService.PropertyChanged += (sender, e) =>
+            {
+                if (e.PropertyName == nameof(UserService.IsLoggedIn) ||
+                    e.PropertyName == nameof(UserService.CurrentUser))
+                {
+                    ReloadBooks();
+                }
+            };
+            _userService.PropertyChanged += _userService_PropertyChanged;
+            books = _fileService.Load(filepath) ?? new ObservableCollection<Book>();
+            BooksView = CollectionViewSource.GetDefaultView(books);
+            BooksView.Filter = new Predicate<object>(FilterVM.Filter);
+            FilterVM.OnFilterChanged += () => BooksView.Refresh();
+            AddButtonCommand = new RelayCommand(AddButton);
+            ChangeButtonCommand = new RelayCommand(ChangeButton, CanChangeButton);
+            CheckButtonCommand = new RelayCommand(CheckButton, CanCheckButton);
+            DeleteButtonCommand = new RelayCommand(DeleteButton, CanDeleteButton);
 
+            ShowHistoryWindowCommand = new RelayCommand(obj => _dialogService.ShowHistory(_historyVM));
+
+            ToggleMenuCommand = new RelayCommand(obj => isMenuVisible = !isMenuVisible);
+            OpenAccountCommand = new RelayCommand(OpenAccount);
+
+            ShowFeaturedCommand = FilterVM.ShowFeaturedCommand;
+            ShowAllCommand = FilterVM.ShowAllCommand;
+            ResetFiltersCommand = FilterVM.ResetFiltersCommand;
+            FilterCommand = FilterVM.RefreshCommand;
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string name = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
 
-        public void AddBook()
-        {
-            books.Add(currentBook);
-        }
-
         private void AddButton(object obj)
         {
             Book newBook = new Book();
-            var bookadd = new BookEditorViewModel(books);
+            var bookEditor = new BookEditorViewModel(books);
 
-            if (_dialogService.ShowAddBookDialog(bookadd))
+            if (_dialogService.ShowAddBookDialog(bookEditor))
             {
-                currentBook = bookadd.currentBook;
-                AddBook();
+                currentBook = bookEditor.currentBook;
+                books.Add(currentBook);
                 _fileService.Save(filepath, books);
             }
         }
 
-        private bool CanCheckButton(object parameter)
-        {
-            return parameter is Book || currentBook != null;
-        }
+        private bool CanCheckButton(object parameter) => parameter is Book || currentBook != null;
 
         private void CheckButton(object parameter)
         {
@@ -134,11 +135,7 @@ namespace YourOwnLibrary
             }
         }
 
-        private bool CanDeleteButton(object parameter)
-        {
-            if (currentBook == null) return false;
-            return true;
-        }
+        private bool CanDeleteButton(object parameter) => currentBook != null;
 
         private void DeleteButton(object parameter)
         {
@@ -163,10 +160,7 @@ namespace YourOwnLibrary
 
         private bool CanChangeButton(object parameter)
         {
-            if (parameter is System.Collections.IList selectedItems)
-            {
-                return selectedItems.Count == 1;
-            }
+            if (parameter is System.Collections.IList selectedItems) return selectedItems.Count == 1;
             if (parameter is Book) return true;
             return false;
         }
@@ -184,14 +178,47 @@ namespace YourOwnLibrary
             }
         }
 
-        private void OpenHistoryWindow(object obj)
+        private void OpenAccount(object obj)
         {
-            _dialogService.ShowHistory(_historyVM);
+            var accountVM = new UserAccountViewModel(_userService, _dialogService);
+            _dialogService.ShowAccountWindow(accountVM);
         }
-
-        private void Logout(object parameter)
+        public void ReloadBooks()
         {
-            _dialogService.Logout();
+            string newBookPath = "default_books.json";
+            string newHistoryPath = "default_history.json";
+            if (_userService.IsLoggedIn && _userService.CurrentUser != null)
+            {
+                if (!string.IsNullOrEmpty(_userService.CurrentUser.pathtobooks))
+                {
+                    newBookPath = _userService.CurrentUser.pathtobooks;
+                }
+
+                if (!string.IsNullOrEmpty(_userService.CurrentUser.pathtobookhistory))
+                {
+                    newHistoryPath = _userService.CurrentUser.pathtobookhistory;
+                }
+            }
+            this.filepath = newBookPath;
+            var loadedBooks = _fileService.Load(this.filepath);
+            books = loadedBooks ?? new ObservableCollection<Book>();
+            BooksView = CollectionViewSource.GetDefaultView(books);
+            BooksView.Filter = FilterVM.Filter;
+            FilterVM.OnFilterChanged += () => BooksView.Refresh();
+
+            OnPropertyChanged(nameof(books));
+            OnPropertyChanged(nameof(BooksView));
+            BooksView.Refresh();
+            _historyVM.ReloadHistory(newHistoryPath);
+        }
+        private void _userService_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(UserService.IsLoggedIn) ||
+                e.PropertyName == nameof(UserService.CurrentUser))
+            {
+                ReloadBooks(); 
+                OnPropertyChanged(nameof(CurrentUserNameDisplay));
+            }
         }
     }
 }

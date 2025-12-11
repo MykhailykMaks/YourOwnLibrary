@@ -28,6 +28,8 @@ namespace YourOwnLibrary
             Email = email;
             Age = age;
             Gender = gender;
+            pathtobooks = $"{username}_books.json";
+            pathtobookhistory = $"{username}_history.json";
         }
 
         public override string ToString()
@@ -36,3 +38,4 @@ namespace YourOwnLibrary
         }
     }
 }
+    

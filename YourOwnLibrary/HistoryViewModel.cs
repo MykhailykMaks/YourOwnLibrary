@@ -13,7 +13,7 @@ namespace YourOwnLibrary
 {
     public class HistoryViewModel : INotifyPropertyChanged
     {
-        private readonly string _path;
+        private string _path;
         private readonly JsonFileService<ObservableCollection<Book>> _fileService;
         public ICommand CloseWindowCommand { get; private set; }
         private ObservableCollection<Book> _logs;
@@ -39,6 +39,12 @@ namespace YourOwnLibrary
             if (Logs.Count > 20) Logs.RemoveAt(Logs.Count - 1);
 
             _fileService.Save(_path, Logs);
+        }
+        public void ReloadHistory(string newPath)
+        {
+            _path = newPath;
+            var newLogs = _fileService.Load(_path);
+            Logs = newLogs ?? new ObservableCollection<Book>();
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

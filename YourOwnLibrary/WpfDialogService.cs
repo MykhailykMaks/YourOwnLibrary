@@ -55,16 +55,12 @@ namespace YourOwnLibrary
 
         public void Logout()
         {
-            RegistrationWindow regWindow = new RegistrationWindow();
-            regWindow.Show();
-
-            foreach (Window window in Application.Current.Windows)
+            var accountWindow = Application.Current.Windows.OfType<UserAccountWindow>().FirstOrDefault();
+            if (accountWindow != null)
             {
-                if (window != regWindow)
-                {
-                    window.Close();
-                }
+                accountWindow.Close();
             }
+            MessageBox.Show("Ви успішно вийшли з системи.", "Вихід", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         public void ShowGoogleAuth(AuthViewModel authVM)
         {
@@ -76,6 +72,34 @@ namespace YourOwnLibrary
         {
             FacebookAuthWindow facebookWindow = new FacebookAuthWindow(authVM);
             facebookWindow.ShowDialog();
+        }
+        public void ShowAccountWindow(UserAccountViewModel accountVM)
+        {
+            UserAccountWindow win = new UserAccountWindow();
+            win.DataContext = accountVM;
+            win.ShowDialog();
+        }
+        public void ShowLoginWindow(AuthViewModel authVM)
+        {
+            var existingWindow = Application.Current.Windows.OfType<LoginWindow>().FirstOrDefault();
+            if (existingWindow != null)
+            {
+                existingWindow.Activate();
+                return;
+            }
+            LoginWindow win = new LoginWindow(authVM);
+            win.ShowDialog();
+        }
+        public void ShowRegistrationWindow(AuthViewModel authVM)
+        { 
+            var existingWindow = Application.Current.Windows.OfType<RegistrationWindow>().FirstOrDefault();
+            if (existingWindow != null)
+            {
+                existingWindow.Activate();
+                return;
+            }
+            RegistrationWindow win = new RegistrationWindow(authVM);
+            win.Show();
         }
     }
 }
