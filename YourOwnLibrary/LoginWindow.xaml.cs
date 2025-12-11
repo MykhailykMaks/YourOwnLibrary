@@ -19,12 +19,12 @@ namespace YourOwnLibrary
     /// </summary>
     public partial class LoginWindow : Window
     {
-        private AuthViewModel _viewModel;
 
-        public LoginWindow()
+        public LoginWindow(AuthViewModel vm)
         {
             InitializeComponent();
-            DataContext = new AuthViewModel();
+            this.DataContext = vm;
+
         }
     }
 }

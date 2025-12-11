@@ -122,10 +122,26 @@
                             CommandParameter="{Binding ElementName=BooksListBox, Path=SelectedItems}"
                             Style="{StaticResource MenuButtonStyle}" Foreground="#D32F2F"/>
 
-                    <Button Content="🚪 Вийти з акаунту" 
-                            Command="{Binding LogoutCommand}" 
-                            CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" 
-                            Style="{StaticResource MenuButtonStyle}" Foreground="Black" Margin="0,20,0,0"/>
+                    <Button Command="{Binding OpenAccountCommand}" 
+        ToolTip="Мій профіль"
+        Background="Transparent" BorderThickness="0" Cursor="Hand"
+        HorizontalAlignment="Right" Margin="10,10,20,0" VerticalAlignment="Top">
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                            
+                            <TextBlock Text="👤 Аккаунт" FontSize="14" HorizontalAlignment="Left" FontWeight="SemiBold" Foreground="#5D4037"/>
+                        </StackPanel>
+                    </Button>
+                    <TextBlock Text="{Binding CurrentUserNameDisplay}" 
+               VerticalAlignment="Center" 
+               Margin="0,0,15,0" 
+               FontSize="14" 
+               FontWeight="SemiBold" 
+               Foreground="#757575">
+                        <TextBlock.Effect>
+                            <DropShadowEffect ShadowDepth="0" Color="White" BlurRadius="2"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
                 </StackPanel>
             </ScrollViewer>
         </Border>

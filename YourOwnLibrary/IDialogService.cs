@@ -15,7 +15,10 @@ namespace YourOwnLibrary
         void ShowBookInfo(Book book);
         void ShowHistory(HistoryViewModel historyVM);
         void Logout();
+        void ShowAccountWindow(UserAccountViewModel accountVM);
         void ShowGoogleAuth(AuthViewModel authVM);
         void ShowFacebookAuth(AuthViewModel authVM);
+        void ShowLoginWindow(AuthViewModel authVM);
+        void ShowRegistrationWindow(AuthViewModel authVM);
     }
 }

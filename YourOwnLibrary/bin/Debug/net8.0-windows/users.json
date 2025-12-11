@@ -58,5 +58,15 @@
     "Gender": "System.Windows.Controls.ComboBoxItem: \u0427\u043E\u043B\u043E\u0432\u0456\u043A",
     "pathtobooks": "\u041C\u0430\u043A\u0441\u0438\u043C_books.json",
     "pathtobookhistory": "\u041C\u0430\u043A\u0441\u0438\u043C_history.json"
+  },
+  "tester": {
+    "Username": "tester",
+    "PasswordHash": "l\u002BY/5HIaNEC95QXxSTQVh7N/bX/REjQ\u002BcD4mUmIoPdI=",
+    "Salt": "5\u002BOe9uZKrYVOiFc9cPFabV09XKB/xBcu2a32W7ZxdmM=",
+    "Email": "tester@gmail.com",
+    "Age": 19,
+    "Gender": "System.Windows.Controls.ComboBoxItem: \u0427\u043E\u043B\u043E\u0432\u0456\u043A",
+    "pathtobooks": "tester_books.json",
+    "pathtobookhistory": "tester_history.json"
   }
 }

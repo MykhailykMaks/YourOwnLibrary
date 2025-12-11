@@ -20,17 +20,10 @@ namespace YourOwnLibrary
     /// </summary>
     public partial class RegistrationWindow : Window
     {
-        AuthViewModel _viewModel = new AuthViewModel();
-        public RegistrationWindow()
+        public RegistrationWindow(AuthViewModel vm)
         {
             InitializeComponent();
-            DataContext = _viewModel;
-
+            DataContext = vm;
         }
-   
-
-     
-        
-        
     }
 }

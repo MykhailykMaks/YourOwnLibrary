@@ -14,13 +14,34 @@ namespace YourOwnLibrary
  
     public partial class MainWindow : Window
     {
-        
-      
-        public MainWindow(User currentUser)
+
+        public MainWindow() : this(null)
+        {
+        }
+        public MainWindow(User user = null)
         {
             InitializeComponent();
-            this.DataContext = new BookViewModel(currentUser.pathtobooks, currentUser.pathtobookhistory);
 
+            UserService userService = new UserService();
+            string bookPath = "default_books.json";
+            string historyPath = "default_history.json";
+
+            if (user != null)
+            {
+                userService.Login(user);
+
+                if (!string.IsNullOrEmpty(user.pathtobooks))
+                {
+                    bookPath = user.pathtobooks;
+                }
+
+                if (!string.IsNullOrEmpty(user.pathtobookhistory))
+                {
+                    historyPath = user.pathtobookhistory;
+                }
+            }
+            var viewModel = new BookViewModel(bookPath, historyPath, userService);
+            this.DataContext = viewModel;
         }
         private void SideMenu_Click(object sender, RoutedEventArgs e)
         {

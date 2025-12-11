@@ -14,6 +14,7 @@ namespace YourOwnLibrary
     {
         private readonly IDialogService _dialogService;
         private readonly UserManager _userManager = new UserManager();
+        private readonly UserService _userService;
 
         private string _username;
         private string _email;
@@ -22,6 +23,7 @@ namespace YourOwnLibrary
         private string _gender;
 
         private bool _isPasswordVisible;
+
         public bool IsPasswordVisible
         {
             get => _isPasswordVisible;
@@ -74,25 +76,19 @@ namespace YourOwnLibrary
             }
         }
 
-        public event EventHandler LoginWindowRequested;
-        public event EventHandler RegisterWindowRequested;
-        public event EventHandler GoogleAuthRequested;
-        public event EventHandler FacebookAuthRequested;
-
         public ICommand RegisterCommand { get; }
         public ICommand NavigateToLoginCommand { get; }
         public ICommand NavigateToRegisterCommand { get; }
         public ICommand PerformLoginCommand { get; }
-        public ICommand GoogleLoginCommand { get; }
-        public ICommand FacebookLoginCommand { get; }
         public ICommand TogglePasswordCommand { get; }
         public ICommand GoogleAuthCommand { get; private set; }
         public ICommand FacebookAuthCommand { get; private set; }
         public ICommand CloseWindowCommand { get; private set; }
 
-        public AuthViewModel()
+        public AuthViewModel(UserService userService, IDialogService dialogService)
         {
-            _dialogService = new WpfDialogService();
+            _userService = userService;
+            _dialogService = dialogService;
             RegisterCommand = new RelayCommand(ExecuteRegister, CanExecuteRegister);
             GoogleAuthCommand = new RelayCommand(OpenGoogleAuth);
             FacebookAuthCommand = new RelayCommand(OpenFacebookAuth);
@@ -100,26 +96,24 @@ namespace YourOwnLibrary
             NavigateToLoginCommand = new RelayCommand(NavigateToLogin);
             PerformLoginCommand = new RelayCommand(ExecuteLogin);
             NavigateToRegisterCommand = new RelayCommand(NavigateToRegister);
-          
-
             TogglePasswordCommand = new RelayCommand(p => IsPasswordVisible = !IsPasswordVisible);
         }
+
         private void NavigateToLogin(object parameter)
         {
-            LoginWindow loginWin = new LoginWindow();
-
-            loginWin.Show();
+            _dialogService.ShowLoginWindow(this);
             if (parameter is Window currentWindow)
             {
                 currentWindow.Close();
             }
         }
+
         private bool CanExecuteRegister(object parameter)
         {
             return !string.IsNullOrWhiteSpace(Username) &&
-            !string.IsNullOrWhiteSpace(Email) && 
-            !string.IsNullOrWhiteSpace(Password) &&
-            !string.IsNullOrWhiteSpace(Gender);
+                   !string.IsNullOrWhiteSpace(Email) &&
+                   !string.IsNullOrWhiteSpace(Password) &&
+                   !string.IsNullOrWhiteSpace(Gender);
         }
 
         private void ExecuteRegister(object parameter)
@@ -138,10 +132,9 @@ namespace YourOwnLibrary
 
             if (Age < 6 || Age > 120)
             {
-                MessageBox.Show("Unrealistic age! Please enter a valid age.", "Registration Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Unrealistic age!", "Registration Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
-
             string salt = UserManager.GenerateSalt();
             string hashedPassword = UserManager.HashPassword(Password, salt);
 
@@ -151,14 +144,13 @@ namespace YourOwnLibrary
             };
             newUser.pathtobooks = $"{Username}_books.json";
             newUser.pathtobookhistory = $"{Username}_history.json";
-
             _userManager.AddUser(newUser);
             _userManager.SaveUsersToFileJson();
 
+            MessageBox.Show("Registration successful!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            _userService.Login(newUser);
 
-            MessageBox.Show("Registration successful! You can sign in.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-            MainWindow mainWin = new MainWindow(newUser);
-            mainWin.Show();
+
             if (parameter is Window currentWindow)
             {
                 currentWindow.Close();
@@ -172,24 +164,27 @@ namespace YourOwnLibrary
                 MessageBox.Show("Enter username and password!", "Login Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
+
             if (_userManager.CheckCredentials(Username, Password))
             {
                 User currentUser = _userManager.Users[Username.ToLower()];
+
                 MessageBox.Show($"Welcome, {Username}!");
-                MainWindow mainWin = new MainWindow(currentUser);
-                mainWin.Show();
+
+                _userService.Login(currentUser);
+
                 if (parameter is Window currentWindow)
                 {
                     currentWindow.Close();
                 }
-                foreach (Window win in Application.Current.Windows)
+                foreach (Window win in Application.Current.Windows.Cast<Window>().ToList())
                 {
-                    if (win != mainWin) win.Close();
+                    if (win is not MainWindow && win != parameter)
+                    {
+                        win.Close();
+                    }
                 }
             }
-        
-            
-        
             else
             {
                 MessageBox.Show("Invalid username or password!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -201,19 +196,27 @@ namespace YourOwnLibrary
             if (string.IsNullOrWhiteSpace(email)) return false;
             return Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$");
         }
+
         private void NavigateToRegister(object parameter)
         {
-            RegistrationWindow regWindow = new RegistrationWindow();
-            regWindow.Show();
+            _dialogService.ShowRegistrationWindow(this);
+
             if (parameter is Window currentWindow)
             {
                 currentWindow.Close();
             }
         }
+
         private void OpenGoogleAuth(object parameter)
         {
             _dialogService.ShowGoogleAuth(this);
         }
+
+        private void OpenFacebookAuth(object parameter)
+        {
+            _dialogService.ShowFacebookAuth(this);
+        }
+
         private void CloseWindow(object parameter)
         {
             if (parameter is Window window)
@@ -221,10 +224,8 @@ namespace YourOwnLibrary
                 window.Close();
             }
         }
-        private void OpenFacebookAuth(object parameter)
-        {
-            _dialogService.ShowFacebookAuth(this);
-        }
+
+        
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
