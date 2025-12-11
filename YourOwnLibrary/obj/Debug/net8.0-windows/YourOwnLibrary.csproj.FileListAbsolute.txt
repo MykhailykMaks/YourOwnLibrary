@@ -144,3 +144,5 @@ D:\kyrsovoiproekt\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\YourOwnL
 D:\kyrsovoiproekt\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\ref\YourOwnLibrary.dll
 D:\kyrsovoiproekt\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\UserAccountWindow.baml
 D:\kyrsovoiproekt\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\UserAccountWindow.g.cs
+C:\Users\user\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\UserAccountWindow.baml
+C:\Users\user\2Kyrs-Kyrsach\YourOwnLibrary\obj\Debug\net8.0-windows\UserAccountWindow.g.cs
