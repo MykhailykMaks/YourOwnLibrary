@@ -12,23 +12,20 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-//namespace YourOwnLibrary
-//{
-//    /// <summary>
-//    /// Interaction logic for GoogleAuthWindow.xaml
-//    /// </summary>
-//    public partial class GoogleAuthWindow : Window
-//    {
-//        private AuthViewModel _viewModel;
-//        public GoogleAuthWindow(AuthViewModel viewModel)
-//        {
-//            InitializeComponent();
-//            _viewModel = viewModel;
-//            this.DataContext = viewModel;
-//        }
-//        private void CloseButton_Click(object sender, RoutedEventArgs e)
-//        {
-//            this.Close();
-//        }
-//    }
-//}
+namespace YourOwnLibrary
+{
+    /// <summary>
+    /// Interaction logic for GoogleAuthWindow.xaml
+    /// </summary>
+    public partial class GoogleAuthWindow : Window
+    {
+        private AuthViewModel _viewModel;
+        public GoogleAuthWindow(AuthViewModel viewModel)
+        {
+            InitializeComponent();
+            _viewModel = viewModel;
+            this.DataContext = viewModel;
+        }
+        
+    }
+}

@@ -119,7 +119,8 @@
                        Foreground="#CCC" TextWrapping="Wrap" TextAlignment="Center"/>
 
                                     <Image Source="{Binding currentBook.picturepath, TargetNullValue={x:Null}}" 
-                   Stretch="UniformToFill"/>
+                   Stretch="Fill" HorizontalAlignment="Stretch"
+           VerticalAlignment="Stretch"/>
                                 </Grid>
                             </Border>
 

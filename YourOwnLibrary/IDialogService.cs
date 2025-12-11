@@ -13,7 +13,9 @@ namespace YourOwnLibrary
         bool ShowAddBookDialog(BookEditorViewModel editorVM);
         bool ShowChangeBookDialog(BookEditorViewModel editorVM);
         void ShowBookInfo(Book book);
-        void ShowHistory(BookViewModel mainVM);
+        void ShowHistory(HistoryViewModel historyVM);
         void Logout();
+        void ShowGoogleAuth(AuthViewModel authVM);
+        void ShowFacebookAuth(AuthViewModel authVM);
     }
 }

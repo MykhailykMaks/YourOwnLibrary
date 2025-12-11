@@ -17,12 +17,13 @@ namespace YourOwnLibrary
 
         private readonly JsonFileService<ObservableCollection<Book>> _fileService;
         private readonly IDialogService _dialogService;
+        private readonly HistoryViewModel _historyVM;
 
         public BookFilterViewModel FilterVM { get; set; }
 
         private ObservableCollection<Book> _books;
         private Book _currentBook;
-        public ObservableCollection<Book> HistoryLogs { get; set; }
+
 
         private bool _isMenuVisible = true;
 
@@ -41,24 +42,9 @@ namespace YourOwnLibrary
 
         public ICollectionView BooksView { get; private set; }
 
-        public string searchText
-        {
-            get { return FilterVM.SearchText; }
-            set
-            {
-                if (FilterVM.SearchText != value)
-                {
-                    FilterVM.SearchText = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+       
 
-        public ObservableCollection<GenreItem> GenreFilters
-        {
-            get { return FilterVM.GenreFilters; }
-            set { }
-        }
+      
 
         public bool isMenuVisible
         {
@@ -70,13 +56,12 @@ namespace YourOwnLibrary
         {
             this.filepath = userBookPath;
             this.historyFilePath = userHistoryPath;
-
+            _historyVM = new HistoryViewModel(userHistoryPath);
             _fileService = new JsonFileService<ObservableCollection<Book>>();
             _dialogService = new WpfDialogService();
             FilterVM = new BookFilterViewModel();
-
+                
             books = _fileService.Load(filepath);
-            HistoryLogs = _fileService.Load(historyFilePath);
 
             BooksView = CollectionViewSource.GetDefaultView(books);
             BooksView.Filter = FilterVM.Filter;
@@ -86,7 +71,7 @@ namespace YourOwnLibrary
             ChangeButtonCommand = new RelayCommand(ChangeButton, CanChangeButton);
             CheckButtonCommand = new RelayCommand(CheckButton, CanCheckButton);
             DeleteButtonCommand = new RelayCommand(DeleteButton, CanDeleteButton);
-            ShowHistoryWindowCommand = new RelayCommand(OpenHistoryWindow);
+            ShowHistoryWindowCommand = new RelayCommand(obj => _dialogService.ShowHistory(_historyVM));
             ToggleMenuCommand = new RelayCommand(obj => isMenuVisible = !isMenuVisible);
             LogoutCommand = new RelayCommand(Logout);
 
@@ -145,7 +130,7 @@ namespace YourOwnLibrary
             {
                 _dialogService.ShowBookInfo(checkedBook);
                 _fileService.Save(filepath, books);
-                AddToHistory(checkedBook);
+                _historyVM.AddToHistory(checkedBook);
             }
         }
 
@@ -199,25 +184,9 @@ namespace YourOwnLibrary
             }
         }
 
-        public void AddToHistory(Book book)
-        {
-            var existingBook = HistoryLogs.FirstOrDefault(b => b.title == book.title && b.author == book.author);
-            if (existingBook != null)
-            {
-                HistoryLogs.Remove(existingBook);
-            }
-            HistoryLogs.Insert(0, book);
-            if (HistoryLogs.Count > 20)
-            {
-                HistoryLogs.RemoveAt(HistoryLogs.Count - 1);
-            }
-
-            _fileService.Save(historyFilePath, HistoryLogs);
-        }
-
         private void OpenHistoryWindow(object obj)
         {
-            _dialogService.ShowHistory(this);
+            _dialogService.ShowHistory(_historyVM);
         }
 
         private void Logout(object parameter)

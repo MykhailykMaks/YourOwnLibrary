@@ -12,23 +12,20 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-//namespace YourOwnLibrary
-//{
-//    /// <summary>
-//    /// Interaction logic for FacebookAuthWindow.xaml
-//    /// </summary>
-//    public partial class FacebookAuthWindow : Window
-//    {
-//        private AuthViewModel _viewModel;
-//        public FacebookAuthWindow(AuthViewModel viewModel)
-//        {
-//            InitializeComponent();
-//            _viewModel = viewModel;
-//            this.DataContext = viewModel;
-//        }
-//        private void CloseButton_Click(object sender, RoutedEventArgs e)
-//        {
-//            this.Close();
-//        }
-//    }
-//}
+namespace YourOwnLibrary
+{
+    /// <summary>
+    /// Interaction logic for FacebookAuthWindow.xaml
+    /// </summary>
+    public partial class FacebookAuthWindow : Window
+    {
+        private AuthViewModel _viewModel;
+        public FacebookAuthWindow(AuthViewModel viewModel)
+        {
+            InitializeComponent();
+            _viewModel = viewModel;
+            this.DataContext = viewModel;
+        }
+        
+    }
+}

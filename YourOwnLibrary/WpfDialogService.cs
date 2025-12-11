@@ -40,11 +40,17 @@ namespace YourOwnLibrary
             win.ShowDialog();
         }
 
-        public void ShowHistory(BookViewModel mainVM)
+        public void ShowHistory(HistoryViewModel historyVM)
         {
+            var existingWindow = Application.Current.Windows.OfType<HistoryWindow>().FirstOrDefault();
+            if (existingWindow != null)
+            {
+                existingWindow.Activate();
+                return;
+            }
             HistoryWindow win = new HistoryWindow();
-            win.DataContext = mainVM;
-            win.ShowDialog();
+            win.DataContext = historyVM;
+            win.Show();
         }
 
         public void Logout()
@@ -59,6 +65,17 @@ namespace YourOwnLibrary
                     window.Close();
                 }
             }
+        }
+        public void ShowGoogleAuth(AuthViewModel authVM)
+        {
+            GoogleAuthWindow googleWindow = new GoogleAuthWindow(authVM);
+            googleWindow.ShowDialog();
+        }
+
+        public void ShowFacebookAuth(AuthViewModel authVM)
+        {
+            FacebookAuthWindow facebookWindow = new FacebookAuthWindow(authVM);
+            facebookWindow.ShowDialog();
         }
     }
 }
