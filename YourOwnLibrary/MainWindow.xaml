@@ -91,7 +91,7 @@
             Background="Transparent" BorderThickness="0" 
             Foreground="#D32F2F" Cursor="Hand" FontSize="13"/>
 
-                        <ItemsControl ItemsSource="{Binding GenreFilters}">
+                        <ItemsControl ItemsSource="{Binding FilterVM.GenreFilters}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <CheckBox Content="{Binding Name}" 
@@ -149,7 +149,7 @@
                 <Grid Grid.Column="1" Margin="0,15">
 
                     <TextBox x:Name="SearchTextBox" 
-             Text="{Binding searchText, UpdateSourceTrigger=PropertyChanged}"
+             Text="{Binding FilterVM.SearchText, UpdateSourceTrigger=PropertyChanged}"
              Background="White" 
              VerticalContentAlignment="Center" 
              Padding="10,0"

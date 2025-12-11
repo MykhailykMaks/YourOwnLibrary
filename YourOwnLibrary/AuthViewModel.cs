@@ -12,6 +12,7 @@ namespace YourOwnLibrary
 {
     public class AuthViewModel : INotifyPropertyChanged
     {
+        private readonly IDialogService _dialogService;
         private readonly UserManager _userManager = new UserManager();
 
         private string _username;
@@ -85,17 +86,21 @@ namespace YourOwnLibrary
         public ICommand GoogleLoginCommand { get; }
         public ICommand FacebookLoginCommand { get; }
         public ICommand TogglePasswordCommand { get; }
+        public ICommand GoogleAuthCommand { get; private set; }
+        public ICommand FacebookAuthCommand { get; private set; }
+        public ICommand CloseWindowCommand { get; private set; }
 
         public AuthViewModel()
         {
+            _dialogService = new WpfDialogService();
             RegisterCommand = new RelayCommand(ExecuteRegister, CanExecuteRegister);
-
-          
+            GoogleAuthCommand = new RelayCommand(OpenGoogleAuth);
+            FacebookAuthCommand = new RelayCommand(OpenFacebookAuth);
+            CloseWindowCommand = new RelayCommand(CloseWindow);
             NavigateToLoginCommand = new RelayCommand(NavigateToLogin);
             PerformLoginCommand = new RelayCommand(ExecuteLogin);
             NavigateToRegisterCommand = new RelayCommand(NavigateToRegister);
-            GoogleLoginCommand = new RelayCommand(p => GoogleAuthRequested?.Invoke(this, EventArgs.Empty));
-            FacebookLoginCommand = new RelayCommand(p => FacebookAuthRequested?.Invoke(this, EventArgs.Empty));
+          
 
             TogglePasswordCommand = new RelayCommand(p => IsPasswordVisible = !IsPasswordVisible);
         }
@@ -204,6 +209,21 @@ namespace YourOwnLibrary
             {
                 currentWindow.Close();
             }
+        }
+        private void OpenGoogleAuth(object parameter)
+        {
+            _dialogService.ShowGoogleAuth(this);
+        }
+        private void CloseWindow(object parameter)
+        {
+            if (parameter is Window window)
+            {
+                window.Close();
+            }
+        }
+        private void OpenFacebookAuth(object parameter)
+        {
+            _dialogService.ShowFacebookAuth(this);
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

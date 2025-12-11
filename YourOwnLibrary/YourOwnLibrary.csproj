@@ -8,4 +8,14 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Resources\facebook.jpg" />
+    <None Remove="Resources\google.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\facebook.jpg" />
+    <Resource Include="Resources\google.png" />
+  </ItemGroup>
+
 </Project>

@@ -27,6 +27,8 @@
             <Button Content="Exit" 
                     Background="#5D4037" 
                     Foreground="White"
+                    Command="{Binding CloseWindowCommand}"
+CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
                  
                     Padding="10,5"
                     Width="100"/>
