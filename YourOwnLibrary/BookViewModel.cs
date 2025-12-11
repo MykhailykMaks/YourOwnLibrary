@@ -28,7 +28,7 @@ namespace YourOwnLibrary
                 {
                     return _userService.CurrentUser.Username; 
                 }
-                return "ГОСТЬОВИЙ АКАУНТ";
+                return "ГІСТЬ";
             }
         }
         [JsonIgnore] public ICommand AddButtonCommand { get; private set; }
@@ -143,11 +143,11 @@ namespace YourOwnLibrary
 
             if (selectedItems == null || selectedItems.Count == 0)
             {
-                _dialogService.ShowMessage("Будь ласка, виберіть хоча б одну заявку для видалення.");
+                _dialogService.ShowMessage("Будь ласка, виберіть хоча б одну книгу для видалення.");
                 return;
             }
 
-            if (_dialogService.Confirm($"Ви точно хочете видалити {selectedItems.Count} заявок?", "Підтвердження видалення"))
+            if (_dialogService.Confirm($"Ви точно хочете видалити {selectedItems.Count} книг?", "Підтвердження видалення"))
             {
                 var itemsToDelete = selectedItems.Cast<Book>().ToList();
                 foreach (var book in itemsToDelete)
