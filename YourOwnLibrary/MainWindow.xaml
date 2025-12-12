@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:YourOwnLibrary"
         mc:Ignorable="d"
-        Title="YourOwnLibrary" Height="700" Width="1150" 
+        Title="YourOwnLibrary" Height="700" Width="1100" 
         WindowStartupLocation="CenterScreen" ResizeMode="CanResize" MinHeight="600" MinWidth="900">
 
     <Window.Resources>
@@ -39,6 +39,44 @@
             </Style.Triggers>
         </Style>
 
+        <Style x:Key="GenreCheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="#5D4037"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid Background="Transparent">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border x:Name="Box" Width="16" Height="16" CornerRadius="4" 
+                                    BorderBrush="#A1887F" BorderThickness="1.5" Background="White"/>
+
+                            <ContentPresenter Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#5D4037"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="#5D4037"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#5D4037"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Foreground" Value="#5D4037"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style x:Key="AccountButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#EFEBE9"/>
             <Setter Property="BorderBrush" Value="#BCAAA4"/>
@@ -52,7 +90,7 @@
                                 BorderThickness="{TemplateBinding BorderThickness}" 
                                 CornerRadius="12" Padding="10">
                             <Border.Effect>
-                                <DropShadowEffect BlurRadius="15" ShadowDepth="3" Opacity="0.1" Color="Black"/>
+                                <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.1" Color="Black"/>
                             </Border.Effect>
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
@@ -70,7 +108,7 @@
 
     <Grid Background="#F4F2E9">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="240" x:Name="SideMenuColumn"/>
+            <ColumnDefinition Width="230" x:Name="SideMenuColumn"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
@@ -81,7 +119,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="5,15,15,0">
+                <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="10,20,15,0">
                     <StackPanel>
                         <TextBlock Text="НАВІГАЦІЯ" FontWeight="Bold" Foreground="#8D6E63" Margin="5,0,0,10" FontSize="11" Opacity="0.8"/>
 
@@ -94,8 +132,8 @@
 
                         <Button Style="{StaticResource MenuButtonStyle}" Command="{Binding ShowFeaturedCommand}">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock Text="⭐" FontSize="32" Width="35" TextAlignment="Center" Foreground="#FBC02D" Margin="0,0,5,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="Улюблені" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                <TextBlock Text="⭐" FontSize="32" Width="30" Height ="45" TextAlignment="Center" Foreground="#FBC02D" Margin="0,0,5,0"/>
+                                <TextBlock Text="Улюблені" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
 
@@ -106,24 +144,24 @@
                             </StackPanel>
                         </Button>
 
-                        <Separator Margin="5,5" Background="#BCAAA4" Opacity="0.4"/>
+                        <Separator Margin="5,15" Background="#BCAAA4" Opacity="0.4"/>
 
-                        <TextBlock Text="ФІЛЬТРИ" FontWeight="Bold" Foreground="#8D6E63" Margin="5,0,0,5" FontSize="11" Opacity="0.8"/>
+                        <TextBlock Text="ФІЛЬТРИ" FontWeight="Bold" Foreground="#8D6E63" Margin="5,0,0,10" FontSize="11" Opacity="0.8"/>
 
                         <Button Content="❌ Скинути все" Command="{Binding ResetFiltersCommand}" 
-                                Style="{StaticResource MenuButtonStyle}" Foreground="#D32F2F" FontSize="13" Padding="15,5" Margin="0,0,0,5"/>
+                                Style="{StaticResource MenuButtonStyle}" Foreground="#D32F2F" FontSize="13" Padding="10,5" Margin="0,0,0,5" HorizontalAlignment="Left"/>
 
                         <ItemsControl ItemsSource="{Binding FilterVM.GenreFilters}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <CheckBox Content="{Binding Name}" IsChecked="{Binding isSelected}"
-                                              Margin="5,3" FontSize="14" Foreground="#4E342E" Cursor="Hand"
+                                              Style="{StaticResource GenreCheckBoxStyle}"
                                               Command="{Binding DataContext.FilterCommand, RelativeSource={RelativeSource AncestorType=Window}}"/>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <Separator Margin="5,5" Background="#BCAAA4" Opacity="0.4"/>
+                        <Separator Margin="5,15" Background="#BCAAA4" Opacity="0.4"/>
 
                         <TextBlock Text="КЕРУВАННЯ" FontWeight="Bold" Foreground="#8D6E63" Margin="5,0,0,10" FontSize="11" Opacity="0.8"/>
 
@@ -152,25 +190,22 @@
                     </StackPanel>
                 </ScrollViewer>
 
-                <Border Grid.Row="1" Padding="10,10,10,10" Background="#E8E6DC" BorderBrush="#D7D3C8" BorderThickness="0,1,0,0">
+                <Border Grid.Row="1" Padding="15,10,15,20" Background="#E8E6DC" BorderBrush="#D7D3C8" BorderThickness="0,1,0,0">
                     <Button Style="{StaticResource AccountButtonStyle}" Command="{Binding OpenAccountCommand}" ToolTip="Налаштування профілю">
-                        <Grid Width="200">
+                        <Grid Width="190">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
 
                             <Border Grid.Column="0" Width="35" Height="35" CornerRadius="20" Background="#D7CCC8" BorderBrush="#8D6E63" BorderThickness="1">
                                 <TextBlock Text="👤" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18" Foreground="White"/>
                             </Border>
 
-                            <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="{Binding CurrentUserNameDisplay, FallbackValue='Гість'}" FontWeight="Bold" Foreground="#3E2723" FontSize="14" TextTrimming="CharacterEllipsis"/>
-                                <TextBlock Text="Читач" FontSize="12" Foreground="#5D4037"/>
+                                <TextBlock Text="Читач" FontSize="11" Foreground="#5D4037" Opacity="0.8"/>
                             </StackPanel>
-
-                     
                         </Grid>
                     </Button>
                 </Border>
@@ -214,7 +249,7 @@
                             </Style>
                         </TextBox.Resources>
                     </TextBox>
-                    <TextBlock Text="🔍 Пошук книги..." IsHitTestVisible="False" VerticalAlignment="Center" Margin="15,0,0,0" Foreground="#AAA" FontSize="14">
+                    <TextBlock Text="🔍 Пошук книги..." IsHitTestVisible="False" VerticalAlignment="Center" Margin="15,0,0,0" Foreground="#AAA">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed"/>
@@ -229,13 +264,11 @@
                 </Grid>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="15,0,0,0">
-
                     <ComboBox Width="140" Height="40" 
-              FontSize="14" VerticalContentAlignment="Center" Background="White"
-              ItemsSource="{Binding SortVM.SortFields}"
-              SelectedItem="{Binding SortVM.SelectedSortField}"
-              Margin="0,0,5,0">
-
+                              FontSize="14" VerticalContentAlignment="Center" Background="White"
+                              ItemsSource="{Binding SortVM.SortFields}"
+                              SelectedItem="{Binding SortVM.SelectedSortField}"
+                              Margin="0,0,5,0">
                         <ComboBox.Resources>
                             <Style TargetType="Border">
                                 <Setter Property="CornerRadius" Value="10"/>
@@ -244,21 +277,20 @@
                     </ComboBox>
 
                     <Button Command="{Binding SortVM.ToggleSortDirectionCommand}"
-            Width="40" Height="40"
-            Cursor="Hand" ToolTip="Змінити порядок сортування"
-            Background="White" BorderBrush="#FFACACAC">
-
-                        <Button.Resources>
-                            <Style TargetType="Border">
-                                <Setter Property="CornerRadius" Value="10"/>
-                            </Style>
-                        </Button.Resources>
-
+                            Width="40" Height="40"
+                            Cursor="Hand" ToolTip="Змінити порядок сортування"
+                            Background="White" BorderBrush="#D7D3C8" BorderThickness="1">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
                         <TextBlock FontSize="18" FontWeight="Bold" Foreground="#5D4037">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="Text" Value="⬆"/>
-
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding SortVM.IsDescending}" Value="True">
                                             <Setter Property="Text" Value="⬇"/>
@@ -268,26 +300,27 @@
                             </TextBlock.Style>
                         </TextBlock>
                     </Button>
-
                 </StackPanel>
             </Grid>
 
             <Grid Grid.Row="1" Margin="10,0,10,10">
                 <ListBox x:Name="BooksListBox" ItemsSource="{Binding BooksView}" 
-                         SelectionMode="Extended" SelectedItem="{Binding currentBook, Mode=TwoWay}"
-                         Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+         SelectionMode="Extended" SelectedItem="{Binding currentBook, Mode=TwoWay}"
+         Background="Transparent" BorderThickness="0" 
+         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+         ScrollViewer.CanContentScroll="False">
 
                     <ListBox.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <WrapPanel Orientation="Horizontal" ItemWidth="170" ItemHeight="230"/>
+                            <WrapPanel Orientation="Horizontal" ItemWidth="180" ItemHeight="260"/>
                         </ItemsPanelTemplate>
                     </ListBox.ItemsPanel>
 
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Border x:Name="CardBorder" Margin="8" CornerRadius="12" Background="White" BorderBrush="#E0E0E0" BorderThickness="1">
+                            <Border x:Name="CardBorder" Margin="10" CornerRadius="12" Background="White" BorderBrush="#E0E0E0" BorderThickness="1">
                                 <Border.Effect>
-                                    <DropShadowEffect BlurRadius="10" ShadowDepth="3" Opacity="0.08" Color="Black"/>
+                                    <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.1" Color="Black"/>
                                 </Border.Effect>
 
                                 <Grid>
@@ -296,21 +329,40 @@
                                         <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
 
-                                    <TextBlock Text="📄" FontSize="50" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#D7CCC8"/>
+                                    <Border Grid.Row="0" CornerRadius="11,11,0,0" ClipToBounds="True" Background="#F5F5F5">
+                                        <Grid>
+                                            <TextBlock Text="📚" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.3"/>
 
-                                    <StackPanel Grid.Row="1" Margin="10">
-                                        <TextBlock Text="{Binding title}" FontWeight="Bold" FontSize="14" Foreground="#3E2723" TextTrimming="CharacterEllipsis"/>
-                                        <TextBlock Text="{Binding author}" FontSize="12" Foreground="Gray" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
-                                    </StackPanel>
+                                            <Image Source="{Binding picturepath}" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+
+                                    <Border Grid.Row="1" Background="#F9F9F9" CornerRadius="0,0,11,11" Padding="12,10,12,12" BorderBrush="#E0E0E0" BorderThickness="0,1,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding title}" 
+                                       FontWeight="Bold" FontSize="15" Foreground="#3E2723" 
+                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding title}"/>
+
+                                            <TextBlock Text="{Binding author}" 
+                                       FontSize="13" Foreground="#8D6E63" 
+                                       TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                    </Border>
                                 </Grid>
 
                                 <Border.InputBindings>
                                     <MouseBinding Gesture="LeftDoubleClick" Command="{Binding DataContext.CheckButtonCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
                                 </Border.InputBindings>
                             </Border>
+
                             <DataTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="CardBorder" Property="BorderBrush" Value="#A5D6A7"/>
+                                    <Setter TargetName="CardBorder" Property="BorderBrush" Value="#8D6E63"/>
+                                    <Setter TargetName="CardBorder" Property="Effect">
+                                        <Setter.Value>
+                                            <DropShadowEffect BlurRadius="12" ShadowDepth="4" Opacity="0.2" Color="#5D4037"/>
+                                        </Setter.Value>
+                                    </Setter>
                                 </Trigger>
                             </DataTemplate.Triggers>
                         </DataTemplate>
@@ -329,15 +381,8 @@
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsSelected" Value="True">
                                                 <Setter TargetName="Container" Property="BorderBrush" Value="#5D4037"/>
-                                                <Setter TargetName="Container" Property="Background" Value="#D1C9C7"/>
+                                                <Setter TargetName="Container" Property="Background" Value="#D7CCC8"/>
                                             </Trigger>
-                                            <MultiTrigger>
-                                                <MultiTrigger.Conditions>
-                                                    <Condition Property="IsMouseOver" Value="True"/>
-                                                    <Condition Property="IsSelected" Value="False"/>
-                                                </MultiTrigger.Conditions>
-                                                <Setter TargetName="Container" Property="Background" Value="#E8F5E9"/>
-                                            </MultiTrigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
                                 </Setter.Value>
@@ -345,7 +390,6 @@
                         </Style>
                     </ListBox.ItemContainerStyle>
                 </ListBox>
-
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Opacity="0.5">
                     <StackPanel.Style>
                         <Style TargetType="StackPanel">
