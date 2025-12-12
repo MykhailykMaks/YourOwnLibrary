@@ -228,16 +228,48 @@
                     </TextBlock>
                 </Grid>
 
-                <ComboBox Grid.Column="2" Width="140" Height="40" Margin="15,0,0,0" FontSize="14" VerticalContentAlignment="Center" Background="White"
-                          SelectedIndex="0">
-                    <ComboBox.Resources>
-                        <Style TargetType="Border">
-                            <Setter Property="CornerRadius" Value="10"/>
-                        </Style>
-                    </ComboBox.Resources>
-                    <ComboBoxItem Content="За назвою"/>
-                    <ComboBoxItem Content="За датою"/>
-                </ComboBox>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="15,0,0,0">
+
+                    <ComboBox Width="140" Height="40" 
+              FontSize="14" VerticalContentAlignment="Center" Background="White"
+              ItemsSource="{Binding SortVM.SortFields}"
+              SelectedItem="{Binding SortVM.SelectedSortField}"
+              Margin="0,0,5,0">
+
+                        <ComboBox.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="10"/>
+                            </Style>
+                        </ComboBox.Resources>
+                    </ComboBox>
+
+                    <Button Command="{Binding SortVM.ToggleSortDirectionCommand}"
+            Width="40" Height="40"
+            Cursor="Hand" ToolTip="Змінити порядок сортування"
+            Background="White" BorderBrush="#FFACACAC">
+
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="10"/>
+                            </Style>
+                        </Button.Resources>
+
+                        <TextBlock FontSize="18" FontWeight="Bold" Foreground="#5D4037">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="⬆"/>
+
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SortVM.IsDescending}" Value="True">
+                                            <Setter Property="Text" Value="⬇"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Button>
+
+                </StackPanel>
             </Grid>
 
             <Grid Grid.Row="1" Margin="10,0,10,10">

@@ -15,6 +15,7 @@ namespace YourOwnLibrary
         private readonly IDialogService _dialogService;
         private readonly UserService _userService; 
         private readonly HistoryViewModel _historyVM;
+        public BookSortViewModel SortVM { get; set; }
         public BookFilterViewModel FilterVM { get; set; }
 
         private ObservableCollection<Book> _books;
@@ -37,11 +38,7 @@ namespace YourOwnLibrary
         [JsonIgnore] public ICommand ChangeButtonCommand { get; private set; }
         [JsonIgnore] public ICommand ShowHistoryWindowCommand { get; private set; }
         [JsonIgnore] public ICommand ToggleMenuCommand { get; private set; }
-
-        // Нова команда замість Logout
         [JsonIgnore] public ICommand OpenAccountCommand { get; private set; }
-
-        // Команди фільтрації (проксі до FilterVM)
         [JsonIgnore] public ICommand ShowFeaturedCommand { get; private set; }
         [JsonIgnore] public ICommand ShowAllCommand { get; private set; }
         [JsonIgnore] public ICommand FilterCommand { get; private set; }
@@ -73,6 +70,7 @@ namespace YourOwnLibrary
             _fileService = new JsonFileService<ObservableCollection<Book>>();
             _dialogService = new WpfDialogService();
             FilterVM = new BookFilterViewModel();
+            SortVM = new BookSortViewModel();
             _historyVM = new HistoryViewModel(userHistoryPath);
             _userService.PropertyChanged += (sender, e) =>
             {
@@ -87,6 +85,7 @@ namespace YourOwnLibrary
             BooksView = CollectionViewSource.GetDefaultView(books);
             BooksView.Filter = new Predicate<object>(FilterVM.Filter);
             FilterVM.OnFilterChanged += () => BooksView.Refresh();
+            SortVM.OnSortChanged += ApplySort;
             AddButtonCommand = new RelayCommand(AddButton);
             ChangeButtonCommand = new RelayCommand(ChangeButton, CanChangeButton);
             CheckButtonCommand = new RelayCommand(CheckButton, CanCheckButton);
@@ -99,7 +98,11 @@ namespace YourOwnLibrary
 
             ShowFeaturedCommand = FilterVM.ShowFeaturedCommand;
             ShowAllCommand = FilterVM.ShowAllCommand;
-            ResetFiltersCommand = FilterVM.ResetFiltersCommand;
+            ResetFiltersCommand = new RelayCommand(obj =>
+            {
+                FilterVM.ResetFiltersCommand.Execute(null); 
+                SortVM.Reset(); 
+            });
             FilterCommand = FilterVM.RefreshCommand;
         }
 
@@ -177,16 +180,57 @@ namespace YourOwnLibrary
                 }
             }
         }
+        private void DeleteGuestFiles()
+        {
+            try
+            {
+                if (System.IO.File.Exists("default_books.json"))
+                    System.IO.File.Delete("default_books.json");
 
+                if (System.IO.File.Exists("default_history.json"))
+                    System.IO.File.Delete("default_history.json");
+            }
+            catch (Exception ex)
+            {
+            }
+        }
         private void OpenAccount(object obj)
         {
             var accountVM = new UserAccountViewModel(_userService, _dialogService);
             _dialogService.ShowAccountWindow(accountVM);
         }
+        private void ApplySort()
+        {
+            BooksView.SortDescriptions.Clear();
+            var direction = SortVM.IsDescending ? ListSortDirection.Descending : ListSortDirection.Ascending;
+            string sortProperty = "";
+
+            switch (SortVM.SelectedSortField)
+            {
+                case "Назва": sortProperty = "title"; break;
+                case "Автор": sortProperty = "author"; break;
+                case "Рік видання": sortProperty = "publicationYear"; break;
+                case "Кількість сторінок": sortProperty = "pagecount"; break;
+                default: sortProperty = "title"; break;
+            }
+
+            if (!string.IsNullOrEmpty(sortProperty))
+            {
+                BooksView.SortDescriptions.Add(new SortDescription(sortProperty, direction));
+            }
+        }
         public void ReloadBooks()
         {
             string newBookPath = "default_books.json";
             string newHistoryPath = "default_history.json";
+            if (_userService.IsLoggedIn)
+            {
+                DeleteGuestFiles();
+            }
+            else
+            {
+                DeleteGuestFiles();
+            }
             if (_userService.IsLoggedIn && _userService.CurrentUser != null)
             {
                 if (!string.IsNullOrEmpty(_userService.CurrentUser.pathtobooks))
@@ -205,7 +249,7 @@ namespace YourOwnLibrary
             BooksView = CollectionViewSource.GetDefaultView(books);
             BooksView.Filter = FilterVM.Filter;
             FilterVM.OnFilterChanged += () => BooksView.Refresh();
-
+            ApplySort();
             OnPropertyChanged(nameof(books));
             OnPropertyChanged(nameof(BooksView));
             BooksView.Refresh();

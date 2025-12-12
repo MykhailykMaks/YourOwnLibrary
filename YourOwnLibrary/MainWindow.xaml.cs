@@ -21,7 +21,11 @@ namespace YourOwnLibrary
         public MainWindow(User user = null)
         {
             InitializeComponent();
+            if (System.IO.File.Exists("default_books.json"))
+                System.IO.File.Delete("default_books.json");
 
+            if (System.IO.File.Exists("default_history.json"))
+                System.IO.File.Delete("default_history.json");
             UserService userService = new UserService();
             string bookPath = "default_books.json";
             string historyPath = "default_history.json";
