@@ -2,19 +2,19 @@
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup />
   <ItemGroup>
-    <Compile Update="AddWindow.xaml.cs">
+    <Compile Update="View\AddWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="ChangeBookWindow.xaml.cs">
+    <Compile Update="View\ChangeBookWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="FullInfo.xaml.cs">
+    <Compile Update="View\FullInfo.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="HistoryWindow.xaml.cs">
+    <Compile Update="View\HistoryWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="UserAccountWindow.xaml.cs">
+    <Compile Update="View\UserAccountWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>

@@ -68,5 +68,25 @@
     "Gender": "System.Windows.Controls.ComboBoxItem: \u0427\u043E\u043B\u043E\u0432\u0456\u043A",
     "pathtobooks": "tester_books.json",
     "pathtobookhistory": "tester_history.json"
+  },
+  "\u0432\u0446\u0444\u0446\u0432\u0444": {
+    "Username": "\u0432\u0446\u0444\u0446\u0432\u0444",
+    "PasswordHash": "fMrGjPr4jsqaGKMwYR7zsKW7LtoAY4mV\u002BEr2ftcZVVI=",
+    "Salt": "QyWvf7S1HWWfNQS6yPegy4UN6jnEWvLKPc7ENKGsoS0=",
+    "Email": "\u0432\u0444\u0446\u0432\u0446\u0444\u0432\u0446@gmail.com",
+    "Age": 11,
+    "Gender": "System.Windows.Controls.ComboBoxItem: \u0427\u043E\u043B\u043E\u0432\u0456\u043A",
+    "pathtobooks": "\u0432\u0446\u0444\u0446\u0432\u0444_books.json",
+    "pathtobookhistory": "\u0432\u0446\u0444\u0446\u0432\u0444_history.json"
+  },
+  "mel": {
+    "Username": "mel",
+    "PasswordHash": "6wT7eetkPbs9yCydwqxoNtG\u002Bl9m6zv5tzSrcIV9uzJQ=",
+    "Salt": "jYMB7eaqDr5XCeykGEst68U3K5XPNt6O2eOFd1Nq/co=",
+    "Email": "mel@gmail.com",
+    "Age": 12,
+    "Gender": "System.Windows.Controls.ComboBoxItem: \u0427\u043E\u043B\u043E\u0432\u0456\u043A",
+    "pathtobooks": "mel_books.json",
+    "pathtobookhistory": "mel_history.json"
   }
 }
