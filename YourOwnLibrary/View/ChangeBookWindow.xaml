@@ -69,11 +69,11 @@
 
                         <Label Content="Назва" Style="{StaticResource LabelHeader}"/>
                         <TextBox Text="{Binding currentBook.title, UpdateSourceTrigger=PropertyChanged}" 
-                                 local:DataInsertSettings.InputType="Mixed" Name="TitleBox" Width="385"/>
+                                 local:DataInsertSettings.InputType="BookTitle" Name="TitleBox" Width="385"/>
 
                         <Label Content="Автор" Style="{StaticResource LabelHeader}"/>
                         <TextBox Text="{Binding currentBook.author, UpdateSourceTrigger=PropertyChanged}" 
-                                 local:DataInsertSettings.InputType="Text" Name="AuthorBox" Width="385"/>
+                                 local:DataInsertSettings.InputType="AuthorName" Name="AuthorBox" Width="385"/>
 
                         <Label Content="Видавництво" Style="{StaticResource LabelHeader}"/>
                         <TextBox Text="{Binding currentBook.publisher, UpdateSourceTrigger=PropertyChanged}" 

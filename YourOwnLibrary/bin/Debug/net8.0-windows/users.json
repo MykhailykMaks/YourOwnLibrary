@@ -118,5 +118,15 @@
     "Gender": "System.Windows.Controls.ComboBoxItem: \u0427\u043E\u043B\u043E\u0432\u0456\u043A",
     "pathtobooks": "MURZIK_books.json",
     "pathtobookhistory": "MURZIK_history.json"
+  },
+  "Userok": {
+    "Username": "Userok",
+    "PasswordHash": "ewgdEO5Xrx4QWugW4gXc\u002B/3fAGq5wBR6rpNJ0XNs5Qw=",
+    "Salt": "au7bA2rsmxqyFrR0mot0qpOk0tF5WfYF1Hb8/xmpBwA=",
+    "Email": "dababu@gmail.com",
+    "Age": 19,
+    "Gender": "System.Windows.Controls.ComboBoxItem: \u0427\u043E\u043B\u043E\u0432\u0456\u043A",
+    "pathtobooks": "Userok_books.json",
+    "pathtobookhistory": "Userok_history.json"
   }
 }

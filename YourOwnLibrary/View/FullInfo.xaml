@@ -57,7 +57,10 @@
 
                             <StackPanel Grid.Column="0" Margin="0,0,10,0">
                                 <TextBlock Text="Назва" Style="{StaticResource LabelHeader}"/>
-                                <TextBlock Text="{Binding title}" FontWeight="Bold" FontSize="18" Foreground="#333333"/>
+
+                                <TextBlock Text="{Binding title}" 
+               FontWeight="Bold" FontSize="18" Foreground="#333333"
+               TextWrapping="Wrap"/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,15,0,0">
