@@ -17,7 +17,7 @@
                 
 
                 <TextBlock Text="Ім'я користувача:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
-                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource LibraryTextBoxStyle}"/>
+                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource LibraryTextBoxStyle}" local:DataInsertSettings.InputType="AlphaNumeric"/>
 
                 <TextBlock Text="Пароль:" Foreground="#333333" Margin="0,5,0,1" FontSize="14" FontStyle="Italic"/>
                 <Grid>
@@ -28,12 +28,12 @@
 
                     <PasswordBox x:Name="LoginPasswordInput" local:PasswordBoxHelper.BindPassword="True"
                          local:PasswordBoxHelper.BoundPassword="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                 
+                                 local:DataInsertSettings.InputType="PasswordLimited"
                                  Visibility="{Binding PasswordVisibility}"
                                  Height="25"/>
 
                     <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" 
-                             Visibility="{Binding TextBoxVisibility}"
+                             Visibility="{Binding TextBoxVisibility}"  local:DataInsertSettings.InputType="PasswordLimited"
                              Height="25"/>
 
                     <Button Grid.Column="1" Command="{Binding TogglePasswordCommand}" Background="Transparent" BorderBrush="Transparent" Margin="2,0,0,0">

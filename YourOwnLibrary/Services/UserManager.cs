@@ -20,15 +20,15 @@ namespace YourOwnLibrary
 
         public void AddUser(User user)
         {
-            if (!Users.ContainsKey(user.Username.ToLower()))
+            if (!Users.ContainsKey(user.Username))
             {
-                Users[user.Username.ToLower()] = user;
+                Users[user.Username] = user;
             }
         }
 
         public bool CheckCredentials(string username, string password)
         {
-            if (Users.TryGetValue(username.ToLower(), out var user))
+            if (Users.TryGetValue(username, out var user))
             {
                 string enteredHash = HashPassword(password, user.Salt);
                 return enteredHash == user.PasswordHash;

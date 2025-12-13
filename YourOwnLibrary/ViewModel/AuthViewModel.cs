@@ -110,13 +110,24 @@ namespace YourOwnLibrary
 
         private void ExecuteRegister(object parameter)
         {
+            if (Email.Count(c => c == '@') > 1 || Email.Count(c => c == '.') > 1)
+            {
+                MessageBox.Show("Email не повинен містити більше одного символу '@' або '.'!",
+                                "Registration Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
             if (!IsValidEmail(Email))
             {
                 MessageBox.Show("Invalid email format!", "Registration Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+            if(Password.Length < 6)
+            {
+                MessageBox.Show("Password must be at least 6 characters long!", "Registration Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
-            if (_userManager.Users.ContainsKey(Username.ToLower()))
+            if (_userManager.Users.ContainsKey(Username))
             {
                 MessageBox.Show("Username already exists!", "Registration Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
@@ -159,7 +170,7 @@ namespace YourOwnLibrary
 
             if (_userManager.CheckCredentials(Username, Password))
             {
-                User currentUser = _userManager.Users[Username.ToLower()];
+                User currentUser = _userManager.Users[Username];
 
                 MessageBox.Show($"Welcome, {Username}!");
 
