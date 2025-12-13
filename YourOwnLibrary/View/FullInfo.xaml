@@ -103,7 +103,27 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-
+                        <StackPanel Orientation="Horizontal" Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="Рейтинг: " Style="{StaticResource LabelHeader}" Margin="0,0,0,0"/>
+                            <TextBlock Text="⭐" FontSize="12" Foreground="#FBC02D" Margin="0,0,3,0"/>
+                            <TextBlock Text="{Binding rating}" FontSize="12" FontWeight="SemiBold" Foreground="#5D4037"/>
+                            <TextBlock Text="/10" FontSize="12" Foreground="#8D6E63"/>
+                        </StackPanel>
+                        <TextBlock Text="Доступність" Style="{StaticResource LabelHeader}"/>
+                        <TextBlock FontWeight="Bold" FontSize="11">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="Немає"/>
+                                    <Setter Property="Foreground" Value="#D32F2F"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding isAvailable}" Value="True">
+                                            <Setter Property="Text" Value="Є"/>
+                                            <Setter Property="Foreground" Value="#388E3C"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                         <Border Margin="0,15,0,0" BorderBrush="#D7D3C8" BorderThickness="0,1,0,0" Padding="0,10,0,0">
                             <Grid>
                                 <Grid.ColumnDefinitions>

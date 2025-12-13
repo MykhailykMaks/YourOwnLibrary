@@ -15,7 +15,7 @@ namespace YourOwnLibrary
 
         public List<string> SortFields { get; } = new List<string>
         {
-            "Назва", "Автор", "Рік видання", "Кількість сторінок"
+            "Назва", "Автор", "Рік видання", "Кількість сторінок","Оцінка"
         };
 
         private string _selectedSortField;

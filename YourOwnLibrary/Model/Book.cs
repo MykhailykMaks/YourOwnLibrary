@@ -22,6 +22,8 @@ namespace YourOwnLibrary
         private int _pagecount;
         private bool _featured;
         private string _picturepath;
+        private bool _isAvailable;
+        private int? _rating;
         [JsonIgnore]
         public string FullImagePath
         {
@@ -57,7 +59,9 @@ namespace YourOwnLibrary
             _pagecount = 0;
             _picturepath = "";
             _featured = false;
-      
+            _isAvailable = true; 
+            _rating = null;
+
 
         }
 
@@ -114,8 +118,25 @@ namespace YourOwnLibrary
             get { return _featured; }
             set { _featured = value;OnPropertyChanged(nameof(featured)); }
         }
+        public bool isAvailable
+        {
+            get { return _isAvailable; }
+            set { _isAvailable = value; OnPropertyChanged(nameof(isAvailable)); }
+        }
+        public int? rating
+        {
+            get { return _rating; }
+            set
+            {
+                if (value < 0) value = 0;
+                if (value > 10) value = 10;
 
-       
+                _rating = value;
+                OnPropertyChanged(nameof(rating));
+            }
+        }
+
+
 
 
     }
