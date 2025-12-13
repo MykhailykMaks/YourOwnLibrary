@@ -107,6 +107,16 @@ Background="White"/>
                         <Label Content="Кількість сторінок" Style="{StaticResource LabelHeader}"/>
                         <TextBox Text="{Binding currentBook.pagecount, UpdateSourceTrigger=PropertyChanged}" 
                                  local:DataInsertSettings.InputType="Numbers" Name="PageBox" Width="385"/>
+                        <Label Content="Наявність у бібліотеці" Style="{StaticResource LabelHeader}"/>
+                        <CheckBox Content="Є в наявності" 
+          IsChecked="{Binding currentBook.isAvailable}"
+          FontSize="14" Foreground="#3E2723" Cursor="Hand" Margin="0,0,0,10"/>
+
+                        <Label Content="Оцінка (0-10)" Style="{StaticResource LabelHeader}"/>
+                        <TextBox Text="{Binding currentBook.rating, UpdateSourceTrigger=PropertyChanged}" 
+         local:DataInsertSettings.InputType="Numbers" 
+         MaxLength="2"
+         Width="385"/>
 
                         <Label Content="Обкладинка" Style="{StaticResource LabelHeader}"/>
                         <Grid Margin="0,0,0,10">

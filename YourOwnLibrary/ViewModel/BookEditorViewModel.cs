@@ -145,6 +145,11 @@ namespace YourOwnLibrary
                 System.Windows.MessageBox.Show("Будь ласка, оберіть жанр!");
                 return;
             }
+            if(currentBook.rating < 0 || currentBook.rating > 10 || currentBook.rating == null)
+            {
+                System.Windows.MessageBox.Show("Рейтинг повинен бути від 0 до 10!");
+                return;
+            }
             if (string.IsNullOrWhiteSpace(currentBook.picturepath))
             {
                 System.Windows.MessageBox.Show("Будь ласка, додайте зображення обкладинки!");

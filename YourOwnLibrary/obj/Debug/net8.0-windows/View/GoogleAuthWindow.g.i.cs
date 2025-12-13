@@ -53,7 +53,7 @@ namespace YourOwnLibrary {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/YourOwnLibrary;V1.0.0.0;component/view/googleauthwindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/YourOwnLibrary;component/view/googleauthwindow.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\View\GoogleAuthWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

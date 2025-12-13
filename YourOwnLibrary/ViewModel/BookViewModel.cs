@@ -179,6 +179,7 @@ namespace YourOwnLibrary
                 case "Автор": sortProperty = "author"; break;
                 case "Рік видання": sortProperty = "publicationYear"; break;
                 case "Кількість сторінок": sortProperty = "pagecount"; break;
+                case "Оцінка": sortProperty = "rating"; break;
                 default: sortProperty = "title"; break;
             }
 
