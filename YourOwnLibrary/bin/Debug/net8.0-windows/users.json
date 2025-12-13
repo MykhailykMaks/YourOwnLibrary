@@ -88,5 +88,35 @@
     "Gender": "System.Windows.Controls.ComboBoxItem: \u0427\u043E\u043B\u043E\u0432\u0456\u043A",
     "pathtobooks": "mel_books.json",
     "pathtobookhistory": "mel_history.json"
+  },
+  "sfsfsdfs": {
+    "Username": "sfsfsdfs",
+    "PasswordHash": "gevprD0b78qKN\u002BDaTkOpskxwFvXcfcjrHRzKUbNRwFg=",
+    "Salt": "6BwE3Kzf2/QYg9dvvLPiENo9K4uc0ckq5IkUwk4eCdc=",
+    "Email": ".........................@gmail.com",
+    "Age": 100,
+    "Gender": "System.Windows.Controls.ComboBoxItem: \u0427\u043E\u043B\u043E\u0432\u0456\u043A",
+    "pathtobooks": "sfsfsdfs_books.json",
+    "pathtobookhistory": "sfsfsdfs_history.json"
+  },
+  "abema": {
+    "Username": "abema",
+    "PasswordHash": "KotjFG/zT9eAGBUYNS6siCqcqnhl1Ypo4PRJjooC8EU=",
+    "Salt": "3VzQOlcuIS78Qu5vtQcYyZ0Xmx18giYUcGIW4FVgKJY=",
+    "Email": "fndskfsl@gmail.com",
+    "Age": 32,
+    "Gender": "System.Windows.Controls.ComboBoxItem: \u0416\u0456\u043D\u043A\u0430",
+    "pathtobooks": "abema_books.json",
+    "pathtobookhistory": "abema_history.json"
+  },
+  "murzik": {
+    "Username": "MURZIK",
+    "PasswordHash": "Ca1DqlVOLqJPt0rwRj57HiPGEYOUCDZdwsEn4/yp1F4=",
+    "Salt": "cUYEEEdXkeneYcg4pvq554DoAZg5ukzGh47JZe8jm\u002B0=",
+    "Email": "mdkqdmk@gmail.com",
+    "Age": 32,
+    "Gender": "System.Windows.Controls.ComboBoxItem: \u0427\u043E\u043B\u043E\u0432\u0456\u043A",
+    "pathtobooks": "MURZIK_books.json",
+    "pathtobookhistory": "MURZIK_history.json"
   }
 }
