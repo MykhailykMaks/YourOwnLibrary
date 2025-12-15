@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="YourOwnLibrary.AuthViewModel" BaseTypeListCollapsed="true">
+    <Position X="0.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAQAFCgAECAAAAyAIUCAIAAAoEQAAAyCAAJEAACCAAE=</HashCode>
+      <FileName>ViewModel\AuthViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="YourOwnLibrary.BookEditorViewModel" BaseTypeListCollapsed="true">
+    <Position X="4" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAEAAAAAAoAAAAIAAAAgAQgAAAAQAAAAAAAQAAAAg=</HashCode>
+      <FileName>ViewModel\BookEditorViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="YourOwnLibrary.BookFilterViewModel" BaseTypeListCollapsed="true">
+    <Position X="4" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gAEAAAAAAAAAAABAoAAAICAAgBAEAAAAEAAAAAIAEAA=</HashCode>
+      <FileName>ViewModel\BookFilterViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="YourOwnLibrary.BookSortViewModel" BaseTypeListCollapsed="true">
+    <Position X="2.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAAABBAEIAAiAAAAgAAAAAAABAAAAAAAAAA=</HashCode>
+      <FileName>ViewModel\BookSortViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="YourOwnLibrary.BookViewModel" BaseTypeListCollapsed="true">
+    <Position X="7.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AUEQEACFAAAAMAAAKADAAAAAgAEAEAYAlgAmAIBEPAg=</HashCode>
+      <FileName>ViewModel\BookViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="YourOwnLibrary.HistoryViewModel" BaseTypeListCollapsed="true">
+    <Position X="5.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EQAAAAAQAAACIAAAIAAAAAAAoAAAAAAAAAAAgAIAAAA=</HashCode>
+      <FileName>ViewModel\HistoryViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="YourOwnLibrary.SideBarViewModel" BaseTypeListCollapsed="true">
+    <Position X="2.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAEAAAAAAKABAEAAAgAAAAAQAAAAEBAAIAAA=</HashCode>
+      <FileName>ViewModel\SideBarViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="YourOwnLibrary.UserAccountViewModel" BaseTypeListCollapsed="true">
+    <Position X="5.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEBAAAAAAAAAEAAAICAAAEIAgAAAAASAAQAGAACAAIA=</HashCode>
+      <FileName>ViewModel\UserAccountViewModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
