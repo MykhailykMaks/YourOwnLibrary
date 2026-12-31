@@ -1,0 +1,28 @@
+# Local builds and IDE state
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+*.user
+*.suo
+*.vsidx
+*_wpftmp.csproj
+*.db
+*.db-*
+*.sqlite*
+*.mdf
+*.ldf
+.env
+.env.*
+!.env.example
+*.pfx
+*.log
+
+# Local catalogue, reading history and profiles
+users.json
+*_books.json
+*_history.json
+books.json
+history.json
+booktest*
+Covers/
