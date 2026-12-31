@@ -39,7 +39,7 @@ Use Windows with the .NET 8 SDK. From the root of a fresh checkout, run the name
 dotnet run --project .\YourOwnLibrary\YourOwnLibrary.csproj --configuration Release
 ```
 
-The interface is in Ukrainian. Start as a guest and add a fictional book with a sample cover. Open the detail view, close it and check history. Guest books and history reset when the main window starts again. Use a synthetic local account to try a persistent collection.
+A fresh checkout starts with an empty catalogue. The app keeps profiles, covers and reading history on the computer where it runs. The interface is in Ukrainian. Start as a guest and add a fictional book with a sample cover. Open the detail view, close it and check history. Guest books and history reset when the main window starts again. Use a synthetic local account to try a persistent collection.
 
 ## Inside the app
 
